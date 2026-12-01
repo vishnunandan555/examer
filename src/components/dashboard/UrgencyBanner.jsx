@@ -6,7 +6,6 @@ export default function UrgencyBanner({
   nextExam,
   syllabusEntry,
   playlistEntry,
-  playbackSpeed,
   onNavigate
 }) {
   if (!nextExam) {
@@ -88,8 +87,7 @@ export default function UrgencyBanner({
             <strong>{countdown.formatted}</strong> •{' '}
             {playlistEntry.metrics.totalVids > 0 ? (
               <>
-                <strong>{playlistEntry.metrics.trackName}</strong>:{' '}
-                <strong>{formatTime(playlistEntry.metrics.remainingHrs)}</strong> remaining at {playbackSpeed}x (
+                <strong>{formatTime(playlistEntry.metrics.remainingHrs)}</strong> remaining (
                 {playlistEntry.metrics.completedVids}/{playlistEntry.metrics.totalVids} videos,{' '}
                 {playlistEntry.metrics.rate.toFixed(1)}%).
               </>

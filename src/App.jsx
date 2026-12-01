@@ -23,27 +23,10 @@ import ReferencesView from './components/references/ReferencesView';
 const CONFIGURED_PIN = import.meta.env.VITE_PIN || '';
 
 export default function App() {
-  // Navigation & View Mode State
+  // Navigation & Filter State
   const [activeTab, setActiveTab] = useState('dashboard');
-  const [activeViewMode, setActiveViewMode] = useState(() => {
-    try {
-      return localStorage.getItem('examer_active_track_v1') || 'study';
-    } catch (e) {
-      return 'study';
-    }
-  });
   const [selectedModule, setSelectedModule] = useState('ALL');
   const [searchQuery, setSearchQuery] = useState('');
-
-  // Speed & Time Formatting Preferences (Playlist subjects)
-  const [playbackSpeed, setPlaybackSpeed] = useState(() => {
-    try {
-      const saved = localStorage.getItem('examer_playback_speed_v1');
-      return saved ? parseFloat(saved) : 1.5;
-    } catch (e) {
-      return 1.5;
-    }
-  });
 
   const [timeUnitMode, setTimeUnitMode] = useState(() => {
     try {
@@ -140,18 +123,6 @@ export default function App() {
   const [cloudMsg, setCloudMsg] = useState('');
 
   // Persist Preferences
-  useEffect(() => {
-    try {
-      localStorage.setItem('examer_active_track_v1', activeViewMode);
-    } catch (e) {}
-  }, [activeViewMode]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('examer_playback_speed_v1', String(playbackSpeed));
-    } catch (e) {}
-  }, [playbackSpeed]);
-
   useEffect(() => {
     try {
       localStorage.setItem('examer_time_unit_v1', timeUnitMode);
@@ -257,9 +228,9 @@ export default function App() {
   const playlistSubjects = useMemo(() => {
     return PLAYLIST_SUBJECTS.map((sub) => {
       const list = playlists[sub.id] || [];
-      const stats = getSubjectStats(list, completedMap, playbackSpeed);
+      const stats = getSubjectStats(list, completedMap, 1.0);
       const days = getDaysLeft(sub.examDate);
-      const metrics = getTrackMetrics(stats, days, activeViewMode, playbackSpeed);
+      const metrics = getTrackMetrics(stats, days, 'original', 1.0);
 
       return {
         ...sub,
@@ -271,7 +242,7 @@ export default function App() {
         syllabusNote: sub.sourceNote
       };
     });
-  }, [playlists, completedMap, playbackSpeed, activeViewMode, liveTick]);
+  }, [playlists, completedMap, liveTick]);
 
   // Next Upcoming Actionable Exam
   const nextExam = useMemo(() => {
@@ -318,16 +289,6 @@ export default function App() {
     if (!currentPlaylistSubject) return [];
     let items = currentPlaylistSubject.list;
 
-    if (activeViewMode === 'study') {
-      items = items.filter((v) => v.Status === 'Core' || v.Status === 'Optional');
-    } else if (activeViewMode === 'core') {
-      items = items.filter((v) => v.Status === 'Core');
-    } else if (activeViewMode === 'optional') {
-      items = items.filter((v) => v.Status === 'Optional');
-    } else if (activeViewMode === 'removed') {
-      items = items.filter((v) => v.Status === 'Removed');
-    }
-
     if (selectedModule !== 'ALL') {
       items = items.filter((v) => v.Module && v.Module.includes(selectedModule));
     }
@@ -353,7 +314,7 @@ export default function App() {
     }
 
     return items;
-  }, [currentPlaylistSubject, activeViewMode, selectedModule, searchQuery, showCompleted, completedMap, animatingOutKeys]);
+  }, [currentPlaylistSubject, selectedModule, searchQuery, showCompleted, completedMap, animatingOutKeys]);
 
   // Syllabus Topic Completion Toggle (with subtopics & animation)
   const toggleSyllabusComplete = (topicId, subtopicIds = []) => {
@@ -538,8 +499,6 @@ export default function App() {
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       {/* 1. Global Navigation Bar */}
       <Navbar
-        playbackSpeed={playbackSpeed}
-        setPlaybackSpeed={setPlaybackSpeed}
         lastUpdatedDisplay={syllabusData.lastUpdatedDisplay}
         cloudSyncState={cloudSyncState}
         cloudConfig={cloudConfig}
@@ -566,9 +525,6 @@ export default function App() {
           <DashboardView
             syllabusSubjects={syllabusSubjects}
             playlistSubjects={playlistSubjects}
-            activeViewMode={activeViewMode}
-            setActiveViewMode={setActiveViewMode}
-            playbackSpeed={playbackSpeed}
             timeUnitMode={timeUnitMode}
             toggleTimeUnit={toggleTimeUnit}
             timetable={UNIFIED_TIMETABLE}
@@ -602,9 +558,6 @@ export default function App() {
           <SubjectView
             activeTab={activeTab}
             subjectData={currentPlaylistSubject}
-            activeViewMode={activeViewMode}
-            setActiveViewMode={setActiveViewMode}
-            activePaceData={activePaceData}
             selectedModule={selectedModule}
             setSelectedModule={setSelectedModule}
             searchQuery={searchQuery}
@@ -616,9 +569,6 @@ export default function App() {
             onMarkBatch={markPlaylistBatch}
             showCompleted={showCompleted}
             setShowCompleted={setShowCompleted}
-            playbackSpeed={playbackSpeed}
-            timeUnitMode={timeUnitMode}
-            toggleTimeUnit={toggleTimeUnit}
             lastUpdatedDisplay={syllabusData.lastUpdatedDisplay}
             onOpenSyllabusModal={() => setExpandedSyllabus(true)}
           />

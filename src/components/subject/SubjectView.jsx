@@ -1,7 +1,6 @@
 import React from 'react';
-import { Clock, BookOpen, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Clock, Sparkles } from 'lucide-react';
 import SubjectHeaderBanner from './SubjectHeaderBanner';
-import SubjectStatsStrip from './SubjectStatsStrip';
 import SubjectFilterToolbar from './SubjectFilterToolbar';
 import SyllabusNotice from './SyllabusNotice';
 import VideoTableDesktop from './VideoTableDesktop';
@@ -10,9 +9,6 @@ import VideoCardMobile from './VideoCardMobile';
 export default function SubjectView({
   activeTab,
   subjectData,
-  activeViewMode,
-  setActiveViewMode,
-  activePaceData,
   selectedModule,
   setSelectedModule,
   searchQuery,
@@ -24,9 +20,6 @@ export default function SubjectView({
   onMarkBatch,
   showCompleted,
   setShowCompleted,
-  playbackSpeed,
-  timeUnitMode,
-  toggleTimeUnit,
   lastUpdatedDisplay,
   onOpenSyllabusModal
 }) {
@@ -38,7 +31,6 @@ export default function SubjectView({
       <SubjectHeaderBanner
         subjectData={subjectData}
         lastUpdatedDisplay={lastUpdatedDisplay}
-        playbackSpeed={playbackSpeed}
       />
 
       {/* 2. Syllabus / Curriculum Scope Notice */}
@@ -50,22 +42,8 @@ export default function SubjectView({
 
       {hasVideos ? (
         <>
-          {/* 3. 5-Track Interactive Metrics Strip */}
-          <SubjectStatsStrip
-            subjectData={subjectData}
-            activePaceData={activePaceData}
-            activeViewMode={activeViewMode}
-            setActiveViewMode={setActiveViewMode}
-            timeUnitMode={timeUnitMode}
-            toggleTimeUnit={toggleTimeUnit}
-            playbackSpeed={playbackSpeed}
-          />
-
-          {/* 4. Filter and Action Toolbar */}
+          {/* 3. Filter and Action Toolbar */}
           <SubjectFilterToolbar
-            activeViewMode={activeViewMode}
-            setActiveViewMode={setActiveViewMode}
-            stats={subjectData.stats}
             modules={subjectData.modules}
             selectedModule={selectedModule}
             setSelectedModule={setSelectedModule}
@@ -77,24 +55,24 @@ export default function SubjectView({
             setShowCompleted={setShowCompleted}
           />
 
-          {/* 5. Desktop View (>= 769px) */}
+          {/* 4. Desktop View (>= 769px) */}
           <VideoTableDesktop
             displayedVideos={displayedVideos}
             completedMap={completedMap}
             animatingOutKeys={animatingOutKeys}
             onToggleComplete={onToggleComplete}
             showCompleted={showCompleted}
-            playbackSpeed={playbackSpeed}
+            playbackSpeed={1.0}
           />
 
-          {/* 6. Mobile Card View (< 769px) */}
+          {/* 5. Mobile Card View (< 769px) */}
           <VideoCardMobile
             displayedVideos={displayedVideos}
             completedMap={completedMap}
             animatingOutKeys={animatingOutKeys}
             onToggleComplete={onToggleComplete}
             showCompleted={showCompleted}
-            playbackSpeed={playbackSpeed}
+            playbackSpeed={1.0}
           />
         </>
       ) : (
@@ -138,7 +116,7 @@ export default function SubjectView({
             {subjectData.sourceNote}
             <br />
             <span style={{ color: 'var(--text-dim)', fontSize: '0.78rem' }}>
-              Zero placeholder or fake data injected. The curated YouTube playlist links, video titles, and timestamps will be connected tomorrow.
+              Curated YouTube playlist links, video titles, and durations will be linked here.
             </span>
           </p>
 

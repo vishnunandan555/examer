@@ -42,7 +42,7 @@ export default function SubjectHeaderBanner({
               </span>
             </div>
             <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
-              Remaining Core: <strong style={{ color: 'var(--text-main)' }}>{formatTime(subjectData.stats.remainingCoreHours)}</strong> at {playbackSpeed}x
+              Remaining: <strong style={{ color: 'var(--text-main)' }}>{formatTime(subjectData.stats.remainingTotalHours)}</strong>
             </div>
           </>
         ) : (

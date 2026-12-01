@@ -1,10 +1,8 @@
 import React from 'react';
-import { BookOpen, Flame, Cloud, Settings, Smartphone, Sparkles } from 'lucide-react';
+import { BookOpen, Flame, Cloud, Settings, Smartphone } from 'lucide-react';
 import { getExamCountdown } from '../../utils/timeUtils';
 
 export default function Navbar({
-  playbackSpeed,
-  setPlaybackSpeed,
   lastUpdatedDisplay,
   cloudSyncState,
   cloudConfig,
@@ -120,42 +118,6 @@ export default function Navbar({
             </span>
             <Settings size={11} style={{ opacity: 0.7 }} />
           </button>
-
-          {/* Playlist Speed Selector */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.35rem',
-              backgroundColor: 'var(--bg-active)',
-              padding: '0.3rem 0.6rem',
-              borderRadius: '5px',
-              border: '1px solid var(--border-default)',
-              fontSize: '0.75rem'
-            }}
-          >
-            <Sparkles size={13} color="var(--accent-yellow)" />
-            <span style={{ color: 'var(--text-muted)' }}>Pace:</span>
-            <select
-              value={playbackSpeed}
-              onChange={(e) => setPlaybackSpeed(parseFloat(e.target.value))}
-              style={{
-                background: 'none',
-                border: 'none',
-                color: 'var(--text-main)',
-                fontSize: '0.75rem',
-                fontWeight: 600,
-                outline: 'none',
-                cursor: 'pointer'
-              }}
-            >
-              <option value="1.0" style={{ background: 'var(--bg-surface)' }}>1.0x</option>
-              <option value="1.25" style={{ background: 'var(--bg-surface)' }}>1.25x</option>
-              <option value="1.5" style={{ background: 'var(--bg-surface)' }}>1.5x</option>
-              <option value="1.75" style={{ background: 'var(--bg-surface)' }}>1.75x</option>
-              <option value="2.0" style={{ background: 'var(--bg-surface)' }}>2.0x</option>
-            </select>
-          </div>
 
           {/* Next Exam Pill */}
           {nextExam ? (

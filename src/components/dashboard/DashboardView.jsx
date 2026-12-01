@@ -1,6 +1,5 @@
 import React from 'react';
 import UrgencyBanner from './UrgencyBanner';
-import DashboardTrackBar from './DashboardTrackBar';
 import SubjectKpiGrid from './SubjectKpiGrid';
 import ExamTimetable from './ExamTimetable';
 import OverallProgressSummary from './OverallProgressSummary';
@@ -8,9 +7,6 @@ import OverallProgressSummary from './OverallProgressSummary';
 export default function DashboardView({
   syllabusSubjects = {},
   playlistSubjects = [],
-  activeViewMode,
-  setActiveViewMode,
-  playbackSpeed,
   timeUnitMode,
   toggleTimeUnit,
   timetable,
@@ -49,28 +45,20 @@ export default function DashboardView({
         nextExam={nextExam}
         syllabusEntry={syllabusEntry}
         playlistEntry={playlistEntry}
-        playbackSpeed={playbackSpeed}
         onNavigate={onNavigate}
       />
 
-      {/* 2. Playlist Track Selector */}
-      <DashboardTrackBar
-        activeViewMode={activeViewMode}
-        setActiveViewMode={setActiveViewMode}
-      />
-
-      {/* 3. Unified Subject KPI Grid (Dec Syllabus, Jan Top Priority, GATE Core) */}
+      {/* 2. Unified Subject KPI Grid (Dec Syllabus, Jan Exams, GATE) */}
       <SubjectKpiGrid
         syllabusSubjects={syllabusSubjects}
         playlistSubjects={playlistSubjects}
-        playbackSpeed={playbackSpeed}
         timeUnitMode={timeUnitMode}
         toggleTimeUnit={toggleTimeUnit}
         showCompletedExams={showCompletedExams}
         onNavigate={onNavigate}
       />
 
-      {/* 4. Official Examination & GATE Schedule */}
+      {/* 3. Official Examination & GATE Schedule */}
       <ExamTimetable
         timetable={timetable}
         lastUpdatedDisplay={lastUpdatedDisplay}
@@ -78,7 +66,7 @@ export default function DashboardView({
         onNavigate={onNavigate}
       />
 
-      {/* 5. Unified Readiness Summary */}
+      {/* 4. Unified Readiness Summary */}
       <OverallProgressSummary
         totalTopics={totalTopics}
         completedTopics={completedTopics}

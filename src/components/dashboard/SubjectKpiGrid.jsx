@@ -10,7 +10,6 @@ const DEC_METADATA = {
 export default function SubjectKpiGrid({
   syllabusSubjects = {},
   playlistSubjects = [],
-  playbackSpeed,
   timeUnitMode,
   toggleTimeUnit,
   showCompletedExams = false,
@@ -270,8 +269,7 @@ export default function SubjectKpiGrid({
               }}
             >
               <span>
-                Remaining: <strong style={{ color: 'var(--text-main)' }}>{formatTime(m.remainingHrs, timeUnitMode)}</strong>{' '}
-                <span style={{ fontSize: '0.68rem', color: 'var(--text-dim)' }}>({playbackSpeed}x)</span>
+                Remaining: <strong style={{ color: 'var(--text-main)' }}>{formatTime(m.remainingHrs, timeUnitMode)}</strong>
               </span>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
                 <span style={{ fontSize: '0.68rem', color: 'var(--text-dim)' }}>Pace:</span>
