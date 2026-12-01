@@ -2,23 +2,22 @@
  * Unified Configuration for Examer:
  * - December Exams (MC, DA): Syllabus-based checklist
  * - Dec 12 Constitution MOOC: Timetable-only lightweight course (no tab/card)
- * - January Exams (DBMS, OS, COA): Playlist-based (Top Priority)
+ * - January Exams (DBMS, OS, COA): Playlist-based
  * - Feb 1 GATE: Single consolidated GATE playlist-based target
  */
 
 export const DECEMBER_SYLLABUS_IDS = ['mc', 'da'];
 
 export const PLAYLIST_SUBJECTS = [
-  // January Top Priority Exams
+  // January Exams
   {
     id: 'dbms',
     title: 'Database Management Systems',
     shortName: 'DBMS',
     code: 'JAN 08 • Playlist',
     mode: 'playlist',
-    priority: 'top',
-    priorityLabel: 'TOP PRIORITY',
-    badgeClass: 'badge-critical',
+    group: 'jan',
+    badgeClass: 'badge-theory',
     accentColor: 'var(--accent-peach)',
     educator: 'Under Review / Selection TBD',
     sourceNote: 'DBMS Playlist curation — Scheduled for Jan 8, 2027.',
@@ -40,9 +39,8 @@ export const PLAYLIST_SUBJECTS = [
     shortName: 'OS',
     code: 'JAN 11 • Playlist',
     mode: 'playlist',
-    priority: 'top',
-    priorityLabel: 'TOP PRIORITY',
-    badgeClass: 'badge-critical',
+    group: 'jan',
+    badgeClass: 'badge-theory',
     accentColor: 'var(--accent-red)',
     educator: 'Viswadeep Gothi (VD Gothi)',
     sourceNote: 'Operating Systems by Viswadeep Gothi (VD Gothi) — High-Yield Exam & GATE Focus.',
@@ -64,9 +62,8 @@ export const PLAYLIST_SUBJECTS = [
     shortName: 'COA',
     code: 'JAN 13 • Playlist',
     mode: 'playlist',
-    priority: 'top',
-    priorityLabel: 'TOP PRIORITY',
-    badgeClass: 'badge-critical',
+    group: 'jan',
+    badgeClass: 'badge-theory',
     accentColor: 'var(--accent-yellow)',
     educator: 'Viswadeep Gothi (VD Gothi)',
     sourceNote: 'COA by Viswadeep Gothi (VD Gothi) — High-Yield Architecture & Hardware Fundamentals.',
@@ -89,9 +86,8 @@ export const PLAYLIST_SUBJECTS = [
     shortName: 'GATE',
     code: 'FEB 01 • Playlist',
     mode: 'playlist',
-    priority: 'gate',
-    priorityLabel: 'GATE EXAM',
-    badgeClass: 'badge-theory',
+    group: 'gate',
+    badgeClass: 'badge-supply',
     accentColor: 'var(--accent-green)',
     educator: 'Curated GATE Playlists',
     sourceNote: 'GATE 2027 Preparation — Selected high-yield portions & playlists for Feb 1, 2027.',
@@ -141,7 +137,7 @@ export const UNIFIED_TIMETABLE = [
     displayDate: 'Jan 8',
     subject: 'Database Management Systems (DBMS)',
     code: 'DBMS',
-    type: 'Top Priority',
+    type: 'Theory',
     mode: 'Playlist',
     subjectId: 'dbms'
   },
@@ -150,7 +146,7 @@ export const UNIFIED_TIMETABLE = [
     displayDate: 'Jan 11',
     subject: 'Operating Systems (OS • VD Gothi)',
     code: 'OS',
-    type: 'Top Priority',
+    type: 'Theory',
     mode: 'Playlist',
     subjectId: 'os'
   },
@@ -159,7 +155,7 @@ export const UNIFIED_TIMETABLE = [
     displayDate: 'Jan 13',
     subject: 'Computer Organization & Arch (COA • VD Gothi)',
     code: 'COA',
-    type: 'Top Priority',
+    type: 'Theory',
     mode: 'Playlist',
     subjectId: 'coa'
   },

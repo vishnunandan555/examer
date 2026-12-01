@@ -59,9 +59,8 @@ export default function NavigationTabs({
       id: sub.id,
       label: sub.shortName,
       fullTitle: `${sub.title} • ${sub.displayDate} — ${countdown.formatted}`,
-      badge: sub.priority === 'top' ? 'P1' : countdown.badgeText,
+      badge: countdown.badgeText,
       isCompleted: countdown.isCompleted,
-      isTop: sub.priority === 'top',
       icon: ICON_MAP[sub.id]
     };
   });
@@ -148,15 +147,11 @@ export default function NavigationTabs({
                       padding: '0.05rem 0.3rem',
                       backgroundColor: isDone
                         ? 'rgba(74, 222, 128, 0.12)'
-                        : tab.isTop
-                        ? 'rgba(248, 113, 113, 0.16)'
                         : isActive
                         ? 'rgba(96, 165, 250, 0.18)'
                         : 'var(--bg-active)',
                       color: isDone
                         ? 'var(--accent-green)'
-                        : tab.isTop
-                        ? 'var(--accent-red)'
                         : isActive
                         ? 'var(--accent-blue)'
                         : 'var(--text-dim)',

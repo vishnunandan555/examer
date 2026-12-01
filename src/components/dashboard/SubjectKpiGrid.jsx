@@ -41,11 +41,11 @@ export default function SubjectKpiGrid({
     .filter((c) => showCompletedExams || !c.isCompleted)
     .sort((a, b) => a.countdown.totalHours - b.countdown.totalHours);
 
-  // 2. January Top Priority Playlist Cards (DBMS, OS, COA)
-  const janCards = playlistSubjects.filter((s) => s.priority === 'top');
+  // 2. January Playlist Cards (DBMS, OS, COA)
+  const janCards = playlistSubjects.filter((s) => s.group === 'jan');
 
-  // 3. GATE 2027 Playlist Cards (CN, DSA, Aptitude, C Prog)
-  const gateCards = playlistSubjects.filter((s) => s.priority === 'gate');
+  // 3. GATE 2027 Playlist Cards (Feb 1)
+  const gateCards = playlistSubjects.filter((s) => s.group === 'gate');
 
   const renderSyllabusCard = (card) => {
     const s = card.stats;
@@ -197,11 +197,6 @@ export default function SubjectKpiGrid({
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
                 <h3 style={{ fontSize: '0.96rem', fontWeight: 700, margin: 0 }}>{card.title}</h3>
-                {card.priority === 'top' ? (
-                  <span className="badge badge-critical" style={{ fontSize: '0.62rem' }}>TOP PRIORITY</span>
-                ) : (
-                  <span className="badge badge-module" style={{ fontSize: '0.62rem' }}>{card.priorityLabel}</span>
-                )}
               </div>
               <div style={{ fontSize: '0.73rem', color: 'var(--text-dim)', marginTop: '0.15rem' }}>
                 Educator: <strong style={{ color: 'var(--text-muted)' }}>{card.educator}</strong>
@@ -346,14 +341,14 @@ export default function SubjectKpiGrid({
         </div>
       )}
 
-      {/* 2. January Top Priority Exams (Playlist-Based) */}
+      {/* 2. January Exams (Playlist-Based) */}
       <div style={{ marginBottom: '1.35rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.65rem' }}>
-          <Sparkles size={15} color="var(--accent-red)" />
+          <Sparkles size={15} color="var(--accent-peach)" />
           <h3 style={{ fontSize: '0.9rem', fontWeight: 800, margin: 0, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-            January Top Priority (DBMS • OS • COA)
+            January Exams (DBMS • OS • COA)
           </h3>
-          <span className="badge badge-critical" style={{ fontSize: '0.6rem' }}>PLAYLIST BASED</span>
+          <span className="badge badge-theory" style={{ fontSize: '0.6rem' }}>PLAYLIST BASED</span>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '0.85rem' }}>
           {janCards.map(renderPlaylistCard)}

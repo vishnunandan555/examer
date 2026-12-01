@@ -1,5 +1,5 @@
 import React from 'react';
-import { formatTime } from '../../utils/timeUtils';
+import { formatTime, getExamCountdown } from '../../utils/timeUtils';
 
 export default function SubjectHeaderBanner({
   subjectData,
@@ -7,6 +7,7 @@ export default function SubjectHeaderBanner({
   playbackSpeed
 }) {
   const hasVideos = subjectData.stats.totalVideos > 0;
+  const countdown = getExamCountdown(subjectData.examDate);
 
   return (
     <div className="card subject-header-banner">
@@ -14,12 +15,7 @@ export default function SubjectHeaderBanner({
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.25rem', flexWrap: 'wrap' }}>
           <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0 }}>{subjectData.title}</h2>
           <span className="badge badge-module mono">{subjectData.code}</span>
-          {subjectData.priority === 'top' ? (
-            <span className="badge badge-critical">TOP PRIORITY</span>
-          ) : (
-            <span className="badge badge-core">{subjectData.priorityLabel || 'CORE'}</span>
-          )}
-          <span className="badge badge-theory">{subjectData.daysLeft} Days Left</span>
+          <span className="badge badge-theory mono">{countdown.formatted.toUpperCase()}</span>
           <span className="badge badge-optional mono" style={{ fontSize: '0.68rem' }}>
             Updated: {lastUpdatedDisplay}
           </span>

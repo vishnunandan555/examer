@@ -75,7 +75,7 @@ export default function ExamTimetable({
                     {item.code}
                   </td>
                   <td style={{ padding: '0.55rem 0.65rem' }}>
-                    <span className={`badge ${item.type === 'Top Priority' ? 'badge-critical' : item.type === 'Special' ? 'badge-optional' : 'badge-theory'}`}>
+                    <span className={`badge ${item.type === 'Special' ? 'badge-optional' : 'badge-theory'}`}>
                       {item.type}
                     </span>
                   </td>

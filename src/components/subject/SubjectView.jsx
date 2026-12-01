@@ -130,11 +130,6 @@ export default function SubjectView({
           </h3>
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: '0.45rem', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
-            {subjectData.priority === 'top' ? (
-              <span className="badge badge-critical">TOP PRIORITY FOCUS</span>
-            ) : (
-              <span className="badge badge-core">{subjectData.priorityLabel || 'CORE'}</span>
-            )}
             <span className="badge badge-module">Educator: {subjectData.educator}</span>
             <span className="badge badge-optional mono">Target: {subjectData.displayDate}</span>
           </div>
