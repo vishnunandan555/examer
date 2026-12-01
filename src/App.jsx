@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import syllabusData from './data/syllabus_data.json';
 import { DECEMBER_SYLLABUS_IDS, PLAYLIST_SUBJECTS, UNIFIED_TIMETABLE } from './config/subjects';
 import { getDaysLeft, isExamCompleted, getNextUpcomingExam } from './utils/timeUtils';
@@ -118,9 +118,10 @@ export default function App() {
   };
 
   // Cloud Sync State
-  const [cloudConfig, setCloudConfig] = useState(getCloudConfig);
+  const [cloudConfig] = useState(getCloudConfig);
   const [cloudSyncState, setCloudSyncState] = useState('idle'); // 'idle' | 'syncing' | 'synced' | 'error'
   const [cloudMsg, setCloudMsg] = useState('');
+  const hasPulledFromCloudRef = useRef(false);
 
   // Persist Preferences
   useEffect(() => {
@@ -135,26 +136,31 @@ export default function App() {
     } catch (e) {}
   }, [showCompleted]);
 
-  // Persist Completion State & Auto-Sync to Cloud
+  // Persist Completion State & Auto-Sync to Cloud (only after unlock + initial pull)
   useEffect(() => {
     try {
       localStorage.setItem('examer_completed_v1', JSON.stringify(completedMap));
       localStorage.setItem('examer_syllabus_completed_v1', JSON.stringify(completedMap));
     } catch (e) {}
 
-    if (cloudConfig.enabled && cloudConfig.endpoint) {
+    if (isUnlocked && hasPulledFromCloudRef.current && cloudConfig.enabled && cloudConfig.endpoint) {
       setCloudSyncState('syncing');
       pushToCloud(completedMap)
-        .then(() => {
-          setCloudSyncState('synced');
-          setCloudMsg(`Synced at ${new Date().toLocaleTimeString()}`);
+        .then((ok) => {
+          if (ok) {
+            setCloudSyncState('synced');
+            setCloudMsg(`Synced at ${new Date().toLocaleTimeString()}`);
+          } else {
+            setCloudSyncState('error');
+            setCloudMsg('Cloud sync failed');
+          }
         })
         .catch((err) => {
           setCloudSyncState('error');
           setCloudMsg(err.message);
         });
     }
-  }, [completedMap, cloudConfig.enabled, cloudConfig.endpoint]);
+  }, [completedMap, isUnlocked, cloudConfig.enabled, cloudConfig.endpoint]);
 
   // Pull from Cloud on Initial Unlock
   useEffect(() => {
@@ -165,6 +171,7 @@ export default function App() {
     pullFromCloud()
       .then((remoteData) => {
         if (!isMounted) return;
+        hasPulledFromCloudRef.current = true;
         if (remoteData && typeof remoteData === 'object') {
           setCompletedMap((prev) => ({
             ...prev,
@@ -178,6 +185,7 @@ export default function App() {
       })
       .catch((err) => {
         if (!isMounted) return;
+        hasPulledFromCloudRef.current = true;
         setCloudSyncState('error');
         setCloudMsg(err.message);
       });
