@@ -5,15 +5,12 @@ import {
   BarChart3,
   HardDrive,
   Flame,
-  Network,
-  Binary,
-  Lightbulb,
-  Code2,
+  GraduationCap,
   FileText,
   Eye,
   EyeOff
 } from 'lucide-react';
-import { getExamCountdown, isExamCompleted } from '../../utils/timeUtils';
+import { getExamCountdown } from '../../utils/timeUtils';
 import { DECEMBER_SYLLABUS_IDS, PLAYLIST_SUBJECTS } from '../../config/subjects';
 import syllabusData from '../../data/syllabus_data.json';
 
@@ -23,10 +20,7 @@ const ICON_MAP = {
   dbms: <HardDrive size={13} color="var(--accent-peach)" />,
   os: <Cpu size={13} color="var(--accent-red)" />,
   coa: <Flame size={13} color="var(--accent-yellow)" />,
-  cn: <Network size={13} color="var(--accent-blue)" />,
-  dsa: <Binary size={13} color="var(--accent-green)" />,
-  aptitude: <Lightbulb size={13} color="var(--accent-teal)" />,
-  cprog: <Code2 size={13} color="var(--accent-purple)" />
+  gate: <GraduationCap size={13} color="var(--accent-green)" />
 };
 
 const SHORT_MAP = {

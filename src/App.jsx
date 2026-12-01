@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import syllabusData from './data/syllabus_data.json';
-import appData from './data/playlist_data.json';
 import { DECEMBER_SYLLABUS_IDS, PLAYLIST_SUBJECTS, UNIFIED_TIMETABLE } from './config/subjects';
 import { getDaysLeft, isExamCompleted, getNextUpcomingExam } from './utils/timeUtils';
 import { getSubjectSyllabusStats } from './utils/syllabusUtils';
@@ -251,10 +250,7 @@ export default function App() {
       dbms: [],
       os: [],
       coa: [],
-      cn: appData.cn_all || [],
-      dsa: appData.dsa_all || [],
-      aptitude: [],
-      cprog: []
+      gate: []
     };
   }, []);
 

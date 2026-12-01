@@ -360,12 +360,12 @@ export default function SubjectKpiGrid({
         </div>
       </div>
 
-      {/* 3. GATE 2027 Core & Foundations (Feb 1 • Playlist-Based) */}
+      {/* 3. GATE 2027 (Feb 1 • Playlist-Based) */}
       <div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.65rem' }}>
           <Video size={15} color="var(--accent-green)" />
           <h3 style={{ fontSize: '0.9rem', fontWeight: 800, margin: 0, textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--text-muted)' }}>
-            GATE 2027 Core &amp; Foundations (Feb 1 • Playlist Track)
+            GATE 2027 (Feb 1 • Playlist Track)
           </h3>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '0.85rem' }}>

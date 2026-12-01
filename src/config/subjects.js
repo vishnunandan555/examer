@@ -3,7 +3,7 @@
  * - December Exams (MC, DA): Syllabus-based checklist
  * - Dec 12 Constitution MOOC: Timetable-only lightweight course (no tab/card)
  * - January Exams (DBMS, OS, COA): Playlist-based (Top Priority)
- * - GATE 2027 (Feb 1): Playlist-based (CN, DSA, General Aptitude, C Programming)
+ * - Feb 1 GATE: Single consolidated GATE playlist-based target
  */
 
 export const DECEMBER_SYLLABUS_IDS = ['mc', 'da'];
@@ -82,84 +82,29 @@ export const PLAYLIST_SUBJECTS = [
     ]
   },
 
-  // GATE 2027 (Feb 1) Playlist Tracks
+  // GATE 2027 (Feb 1)
   {
-    id: 'cn',
-    title: 'Computer Networks',
-    shortName: 'CN',
-    code: 'GATE • Playlist',
+    id: 'gate',
+    title: 'GATE 2027 (CS & IT)',
+    shortName: 'GATE',
+    code: 'FEB 01 • Playlist',
     mode: 'playlist',
     priority: 'gate',
-    priorityLabel: 'GATE CORE',
-    badgeClass: 'badge-theory',
-    accentColor: 'var(--accent-blue)',
-    educator: 'Comprehensive GATE Playlist',
-    sourceNote: 'Computer Networks — Layering, Data Link, Routing Protocols, TCP/UDP & Application Protocols.',
-    examDate: '2027-02-01',
-    displayDate: 'Feb 1, 2027',
-    modules: ['Module 1', 'Module 2', 'Module 3', 'Module 4']
-  },
-  {
-    id: 'dsa',
-    title: 'Data Structures & Algorithms',
-    shortName: 'DSA',
-    code: 'GATE • Playlist',
-    mode: 'playlist',
-    priority: 'gate',
-    priorityLabel: 'GATE CORE',
+    priorityLabel: 'GATE EXAM',
     badgeClass: 'badge-theory',
     accentColor: 'var(--accent-green)',
-    educator: 'Amit Khurana (Single Unified Playlist)',
-    sourceNote: 'Unified Complete DSA Playlist by Amit Khurana — Single consolidated sequence.',
+    educator: 'Curated GATE Playlists',
+    sourceNote: 'GATE 2027 Preparation — Selected high-yield portions & playlists for Feb 1, 2027.',
     examDate: '2027-02-01',
     displayDate: 'Feb 1, 2027',
     modules: [
-      'Asymptotic Analysis & Recurrence Relations',
-      'Arrays, Stacks, Queues & Circular Queues',
-      'Linked Lists & Trees (BST, AVL, Heaps)',
-      'Graphs, Greedy & Dynamic Programming'
-    ]
-  },
-  {
-    id: 'aptitude',
-    title: 'General Aptitude',
-    shortName: 'Aptitude',
-    code: 'GATE 15M • Playlist',
-    mode: 'playlist',
-    priority: 'gate',
-    priorityLabel: 'GATE CORE',
-    badgeClass: 'badge-optional',
-    accentColor: 'var(--accent-teal)',
-    educator: 'Amit Khurana',
-    sourceNote: 'General Aptitude (Quantitative, Analytical & Verbal) by Amit Khurana.',
-    examDate: '2027-02-01',
-    displayDate: 'Feb 1, 2027',
-    modules: [
-      'Quantitative Aptitude & Numerical Ability',
-      'Analytical Reasoning & Logic',
-      'Spatial & Diagrammatic Reasoning',
-      'Verbal Ability & Reading Comprehension'
-    ]
-  },
-  {
-    id: 'cprog',
-    title: 'C Programming',
-    shortName: 'C Prog',
-    code: 'GATE C • Playlist',
-    mode: 'playlist',
-    priority: 'gate',
-    priorityLabel: 'FOUNDATIONS',
-    badgeClass: 'badge-optional',
-    accentColor: 'var(--accent-purple)',
-    educator: "Beej's Guide to C Programming",
-    sourceNote: "C Programming Reference & Problem-Solving Guide based on Beej's Guide to C.",
-    examDate: '2027-02-01',
-    displayDate: 'Feb 1, 2027',
-    modules: [
-      'C Syntax, Data Types & Control Flow',
-      'Functions, Recursion & Scope',
-      'Pointers, Arrays & Strings',
-      'Dynamic Memory Allocation & File Handling'
+      'Engineering Mathematics & Discrete Math',
+      'General Aptitude',
+      'Programming & Data Structures / Algorithms',
+      'Computer Networks & Databases',
+      'Operating Systems & COA',
+      'Theory of Computation & Compiler Design',
+      'Digital Logic'
     ]
   }
 ];
@@ -225,6 +170,6 @@ export const UNIFIED_TIMETABLE = [
     code: 'GATE CS',
     type: 'Milestone',
     mode: 'Playlist',
-    subjectId: 'dsa'
+    subjectId: 'gate'
   }
 ];
