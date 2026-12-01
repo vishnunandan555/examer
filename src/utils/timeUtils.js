@@ -6,7 +6,7 @@ export const CURRENT_TIMELINE_DATE = new Date('2026-11-23T23:31:00+05:30');
  */
 export function getCurrentIST() {
   const now = new Date();
-  return now.getFullYear() === 2026 ? now : new Date('2026-11-23T23:45:00+05:30');
+  return now.getFullYear() >= 2026 ? now : new Date('2026-12-01T20:00:00+05:30');
 }
 
 /**
@@ -130,11 +130,12 @@ export function getDaysLeft(dateStr) {
 }
 
 /**
- * Finds the next upcoming uncompleted exam from the timetable.
+ * Finds the next upcoming actionable uncompleted exam from the timetable.
+ * Skips special lightweight courses (e.g., MOOC) that have no study tracker.
  */
 export function getNextUpcomingExam(timetable = []) {
   for (const item of timetable) {
-    if (item.status !== 'completed' && !isExamCompleted(item.date)) {
+    if (!item.isLightCourse && item.status !== 'completed' && !isExamCompleted(item.date)) {
       return item;
     }
   }

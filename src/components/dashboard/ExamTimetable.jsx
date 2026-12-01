@@ -5,7 +5,6 @@ import { getExamCountdown } from '../../utils/timeUtils';
 export default function ExamTimetable({
   timetable,
   lastUpdatedDisplay,
-  availableSubjectIds = [],
   nextExam,
   onNavigate
 }) {
@@ -23,17 +22,17 @@ export default function ExamTimetable({
       >
         <div>
           <h3 style={{ fontSize: '1rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.4rem', margin: 0 }}>
-            <Calendar size={16} color="var(--accent-blue)" /> Official Examination Schedule
+            <Calendar size={16} color="var(--accent-blue)" /> Examination &amp; GATE Schedule
           </h3>
           <p style={{ color: 'var(--text-dim)', fontSize: '0.75rem', margin: '0.2rem 0 0' }}>
-            Full examination timeline (KTU 2026 Series) • Dynamic live countdown
+            Dec 2026 – Feb 2027 unified timeline • Dynamic live countdown
           </p>
         </div>
         <span className="badge badge-optional mono">Updated: {lastUpdatedDisplay}</span>
       </div>
 
       <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
-        <table style={{ width: '100%', minWidth: '550px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.82rem' }}>
+        <table style={{ width: '100%', minWidth: '580px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.82rem' }}>
           <thead>
             <tr style={{ borderBottom: '1px solid var(--border-default)', color: 'var(--text-muted)' }}>
               <th style={{ padding: '0.55rem 0.65rem' }}>Date</th>
@@ -48,8 +47,8 @@ export default function ExamTimetable({
             {timetable.map((item, idx) => {
               const countdown = getExamCountdown(item.date);
               const isPast = countdown.isCompleted || item.status === 'completed';
-              const isNext = nextExam?.date === item.date;
-              const hasSyllabus = item.subjectId && availableSubjectIds.includes(item.subjectId);
+              const isNext = nextExam?.date === item.date && nextExam?.subject === item.subject;
+              const isLight = Boolean(item.isLightCourse);
 
               return (
                 <tr
@@ -57,7 +56,7 @@ export default function ExamTimetable({
                   style={{
                     borderBottom: '1px solid var(--border-subtle)',
                     backgroundColor: isNext ? 'rgba(248, 113, 113, 0.05)' : isPast ? 'rgba(255, 255, 255, 0.01)' : 'transparent',
-                    opacity: isPast ? 0.65 : 1
+                    opacity: isPast ? 0.65 : isLight ? 0.78 : 1
                   }}
                 >
                   <td style={{ padding: '0.55rem 0.65rem', fontWeight: 600 }} className="mono">
@@ -76,7 +75,9 @@ export default function ExamTimetable({
                     {item.code}
                   </td>
                   <td style={{ padding: '0.55rem 0.65rem' }}>
-                    <span className={`badge badge-${item.type.toLowerCase()}`}>{item.type}</span>
+                    <span className={`badge ${item.type === 'Top Priority' ? 'badge-critical' : item.type === 'Special' ? 'badge-optional' : 'badge-theory'}`}>
+                      {item.type}
+                    </span>
                   </td>
                   <td style={{ padding: '0.55rem 0.65rem' }}>
                     {isPast ? (
@@ -102,13 +103,15 @@ export default function ExamTimetable({
                     )}
                   </td>
                   <td style={{ padding: '0.55rem 0.65rem' }}>
-                    {isPast ? (
+                    {isLight ? (
+                      <span style={{ color: 'var(--text-dim)', fontSize: '0.72rem' }}>—</span>
+                    ) : isPast ? (
                       <span style={{ color: 'var(--accent-green)', fontSize: '0.75rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }}>
                         ✓ Done
-                        {hasSyllabus && (
+                        {item.subjectId && (
                           <button
                             onClick={() => onNavigate(item.subjectId)}
-                            title="Review completed syllabus checklist"
+                            title="Review completed course"
                             style={{
                               background: 'none',
                               border: 'none',
@@ -120,11 +123,11 @@ export default function ExamTimetable({
                               textDecoration: 'underline'
                             }}
                           >
-                            (Syllabus)
+                            ({item.mode || 'Open'})
                           </button>
                         )}
                       </span>
-                    ) : hasSyllabus ? (
+                    ) : item.subjectId ? (
                       <button
                         onClick={() => onNavigate(item.subjectId)}
                         style={{
@@ -141,7 +144,7 @@ export default function ExamTimetable({
                           gap: '0.25rem'
                         }}
                       >
-                        Syllabus <ArrowRight size={11} />
+                        {item.mode || 'Open'} <ArrowRight size={11} />
                       </button>
                     ) : (
                       <span style={{ color: 'var(--text-dim)', fontSize: '0.72rem' }}>—</span>

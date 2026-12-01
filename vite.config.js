@@ -28,6 +28,17 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react()],
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            vendor: ['react', 'react-dom', 'lucide-react'],
+            syllabus: ['./src/data/syllabus_data.json'],
+            playlists: ['./src/data/playlist_data.json'],
+          },
+        },
+      },
+    },
     define: {
       'import.meta.env.VITE_PIN': JSON.stringify(pin),
       'import.meta.env.VITE_UPSTASH_REDIS_REST_URL': JSON.stringify(upstashUrl),

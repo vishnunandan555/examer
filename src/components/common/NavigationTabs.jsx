@@ -1,17 +1,37 @@
 import React from 'react';
-import { Layers, Clock, Sparkles, BookOpen, FileText, Cpu, Brain, BarChart3, Scale, Eye, EyeOff } from 'lucide-react';
+import {
+  Layers,
+  Cpu,
+  BarChart3,
+  HardDrive,
+  Flame,
+  Network,
+  Binary,
+  Lightbulb,
+  Code2,
+  FileText,
+  Eye,
+  EyeOff
+} from 'lucide-react';
 import { getExamCountdown, isExamCompleted } from '../../utils/timeUtils';
+import { DECEMBER_SYLLABUS_IDS, PLAYLIST_SUBJECTS } from '../../config/subjects';
 import syllabusData from '../../data/syllabus_data.json';
 
-const SUBJECT_CONFIG = {
-  cn: { short: 'CN', icon: <Clock size={13} color="var(--accent-red)" />, badgeClass: 'badge-critical' },
-  mat: { short: 'MAT', icon: <Sparkles size={13} color="var(--accent-yellow)" />, badgeClass: 'badge-supply' },
-  daa: { short: 'DAA', icon: <Sparkles size={13} color="var(--accent-peach)" />, badgeClass: 'badge-theory' },
-  dsa: { short: 'DSA', icon: <BookOpen size={13} color="var(--accent-green)" />, badgeClass: 'badge-supply' },
-  ml: { short: 'ML', icon: <Brain size={13} color="var(--accent-blue)" />, badgeClass: 'badge-theory' },
-  mc: { short: 'MC', icon: <Cpu size={13} color="var(--accent-purple)" />, badgeClass: 'badge-theory' },
-  da: { short: 'DA', icon: <BarChart3 size={13} color="var(--accent-cyan)" />, badgeClass: 'badge-theory' },
-  ethics: { short: 'Ethics', icon: <Scale size={13} color="var(--accent-pink)" />, badgeClass: 'badge-supply' }
+const ICON_MAP = {
+  mc: <Cpu size={13} color="var(--accent-purple)" />,
+  da: <BarChart3 size={13} color="var(--accent-cyan)" />,
+  dbms: <HardDrive size={13} color="var(--accent-peach)" />,
+  os: <Cpu size={13} color="var(--accent-red)" />,
+  coa: <Flame size={13} color="var(--accent-yellow)" />,
+  cn: <Network size={13} color="var(--accent-blue)" />,
+  dsa: <Binary size={13} color="var(--accent-green)" />,
+  aptitude: <Lightbulb size={13} color="var(--accent-teal)" />,
+  cprog: <Code2 size={13} color="var(--accent-purple)" />
+};
+
+const SHORT_MAP = {
+  mc: 'MC',
+  da: 'DA'
 };
 
 export default function NavigationTabs({
@@ -20,47 +40,50 @@ export default function NavigationTabs({
   showCompletedExams = false,
   setShowCompletedExams
 }) {
-  // Count completed exams
-  const completedCount = Object.values(syllabusData.subjects).filter((s) =>
-    isExamCompleted(s.examDate)
-  ).length;
-
-  // Filter and sort subjects chronologically by exam date / remaining hours
-  const subjectTabs = Object.entries(syllabusData.subjects)
-    .map(([key, subj]) => {
+  // 1. December Syllabus Subjects (MC, DA)
+  const decTabs = DECEMBER_SYLLABUS_IDS
+    .map((key) => {
+      const subj = syllabusData.subjects?.[key];
+      if (!subj) return null;
       const countdown = getExamCountdown(subj.examDate);
-      const config = SUBJECT_CONFIG[key] || {
-        short: subj.code,
-        icon: <BookOpen size={13} />,
-        badgeClass: 'badge-theory'
-      };
       return {
         id: key,
-        label: config.short,
+        label: SHORT_MAP[key] || subj.code,
         fullTitle: `${subj.title} (${subj.code}) • ${subj.displayDate} — ${countdown.formatted}`,
         badge: countdown.badgeText,
         isCompleted: countdown.isCompleted,
-        totalHours: countdown.totalHours,
-        countdown,
-        icon: config.icon
+        isTop: false,
+        icon: ICON_MAP[key]
       };
     })
-    .filter((tab) => showCompletedExams || !tab.isCompleted)
-    .sort((a, b) => {
-      if (a.isCompleted !== b.isCompleted) {
-        return a.isCompleted ? 1 : -1;
-      }
-      return a.totalHours - b.totalHours;
-    });
+    .filter(Boolean);
+
+  // 2. January & GATE Playlist Subjects
+  const playlistTabs = PLAYLIST_SUBJECTS.map((sub) => {
+    const countdown = getExamCountdown(sub.examDate);
+    return {
+      id: sub.id,
+      label: sub.shortName,
+      fullTitle: `${sub.title} • ${sub.displayDate} — ${countdown.formatted}`,
+      badge: sub.priority === 'top' ? 'P1' : countdown.badgeText,
+      isCompleted: countdown.isCompleted,
+      isTop: sub.priority === 'top',
+      icon: ICON_MAP[sub.id]
+    };
+  });
+
+  const combinedSubjectTabs = [...decTabs, ...playlistTabs];
+  const completedCount = combinedSubjectTabs.filter((t) => t.isCompleted).length;
+  const visibleSubjectTabs = combinedSubjectTabs.filter((t) => showCompletedExams || !t.isCompleted);
 
   const allTabs = [
     { id: 'dashboard', label: 'Dashboard', icon: <Layers size={13} />, fullTitle: 'Main Overview' },
-    ...subjectTabs,
+    ...visibleSubjectTabs,
     {
       id: 'references',
       label: 'Syllabi',
       icon: <FileText size={13} color="var(--accent-purple)" />,
-      fullTitle: 'Official Course Syllabi & Guidelines'
+      fullTitle: 'Official Course Syllabi & References'
     }
   ];
 
@@ -131,11 +154,15 @@ export default function NavigationTabs({
                       padding: '0.05rem 0.3rem',
                       backgroundColor: isDone
                         ? 'rgba(74, 222, 128, 0.12)'
+                        : tab.isTop
+                        ? 'rgba(248, 113, 113, 0.16)'
                         : isActive
                         ? 'rgba(96, 165, 250, 0.18)'
                         : 'var(--bg-active)',
                       color: isDone
                         ? 'var(--accent-green)'
+                        : tab.isTop
+                        ? 'var(--accent-red)'
                         : isActive
                         ? 'var(--accent-blue)'
                         : 'var(--text-dim)',

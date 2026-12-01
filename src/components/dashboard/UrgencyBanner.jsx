@@ -1,13 +1,15 @@
 import React from 'react';
 import { ArrowRight, AlertTriangle, CheckCircle2, Clock } from 'lucide-react';
-import { getExamCountdown } from '../../utils/timeUtils';
+import { getExamCountdown, formatTime } from '../../utils/timeUtils';
 
 export default function UrgencyBanner({
   nextExam,
-  nextSubjectStats,
+  syllabusEntry,
+  playlistEntry,
+  playbackSpeed,
   onNavigate
 }) {
-  if (!nextExam || !nextSubjectStats) {
+  if (!nextExam) {
     return (
       <div
         className="card"
@@ -26,10 +28,10 @@ export default function UrgencyBanner({
           <CheckCircle2 size={24} color="var(--accent-green)" />
           <div>
             <h2 style={{ fontSize: '1.05rem', fontWeight: 700, margin: 0 }}>
-              All Examination Series Modules Completed
+              All Scheduled Exams &amp; GATE Milestones Completed
             </h2>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', margin: '0.2rem 0 0' }}>
-              All KTU exam syllabus milestones have been completed. Great work!
+              All December, January, and GATE milestones have concluded.
             </p>
           </div>
         </div>
@@ -37,8 +39,9 @@ export default function UrgencyBanner({
     );
   }
 
-  const s = nextSubjectStats;
   const countdown = getExamCountdown(nextExam.date);
+  const isSyllabus = nextExam.mode === 'Syllabus' && syllabusEntry;
+  const isPlaylist = nextExam.mode === 'Playlist' && playlistEntry;
 
   return (
     <div
@@ -67,15 +70,34 @@ export default function UrgencyBanner({
             <Clock size={11} /> {countdown.formatted}
           </span>
         </div>
-        <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', margin: 0 }}>
-          <strong>{countdown.formatted}</strong> • Syllabus Progress:{' '}
-          <strong>{s.completedTopics} / {s.totalTopics} topics mastered</strong> ({s.completionRate.toFixed(1)}%). Target revision pace:{' '}
-          <strong style={{ color: s.paceColor, display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }} className="mono">
-            {s.hasWarning && <AlertTriangle size={13} color="#f87171" />}
-            {s.requiredPace.toFixed(1)} topics/day
-          </strong>{' '}
-          ({s.stress}).
-        </p>
+
+        {isSyllabus && syllabusEntry.stats && (
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', margin: 0 }}>
+            <strong>{countdown.formatted}</strong> • Syllabus Progress:{' '}
+            <strong>{syllabusEntry.stats.completedTopics} / {syllabusEntry.stats.totalTopics} topics mastered</strong> ({syllabusEntry.stats.completionRate.toFixed(1)}%). Target pace:{' '}
+            <strong style={{ color: syllabusEntry.stats.paceColor, display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }} className="mono">
+              {syllabusEntry.stats.hasWarning && <AlertTriangle size={13} color="#f87171" />}
+              {syllabusEntry.stats.requiredPace.toFixed(1)} topics/day
+            </strong>{' '}
+            ({syllabusEntry.stats.stress}).
+          </p>
+        )}
+
+        {isPlaylist && playlistEntry.metrics && (
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', margin: 0 }}>
+            <strong>{countdown.formatted}</strong> •{' '}
+            {playlistEntry.metrics.totalVids > 0 ? (
+              <>
+                <strong>{playlistEntry.metrics.trackName}</strong>:{' '}
+                <strong>{formatTime(playlistEntry.metrics.remainingHrs)}</strong> remaining at {playbackSpeed}x (
+                {playlistEntry.metrics.completedVids}/{playlistEntry.metrics.totalVids} videos,{' '}
+                {playlistEntry.metrics.rate.toFixed(1)}%).
+              </>
+            ) : (
+              <>Playlist curation skeleton ready • Educator: {playlistEntry.educator}.</>
+            )}
+          </p>
+        )}
       </div>
 
       {nextExam.subjectId && (
@@ -96,7 +118,7 @@ export default function UrgencyBanner({
             flexShrink: 0
           }}
         >
-          <span>Open {nextExam.subject} Syllabus</span>
+          <span>Open {nextExam.subject} {isSyllabus ? 'Syllabus' : 'Playlist'}</span>
           <ArrowRight size={14} color="#090a0f" />
         </button>
       )}

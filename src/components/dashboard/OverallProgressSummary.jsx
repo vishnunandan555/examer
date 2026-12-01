@@ -1,41 +1,35 @@
 import React from 'react';
-import { Target, CheckCircle2, Flame, Award } from 'lucide-react';
+import { Target, CheckCircle2, Flame, Video } from 'lucide-react';
 
 export default function OverallProgressSummary({
   totalTopics,
   completedTopics,
-  overallRate,
-  nextExam,
-  nextSubjectStats
+  totalVideos,
+  completedVideos,
+  nextExam
 }) {
+  const topicRate = totalTopics > 0 ? (completedTopics / totalTopics) * 100 : 0;
+  const videoRate = totalVideos > 0 ? (completedVideos / totalVideos) * 100 : 0;
+
   const cards = [
     {
-      title: 'Total Syllabus Topics',
-      value: `${totalTopics} Topics`,
-      sub: 'Across all 8 S5 Regular & S3 Supply courses',
-      color: 'var(--text-main)',
-      icon: <Target size={16} color="var(--accent-blue)" />
-    },
-    {
-      title: 'Topics Mastered',
-      value: `${completedTopics} Done`,
-      sub: `${(totalTopics - completedTopics)} remaining to revise`,
+      title: 'Dec Syllabus Mastery',
+      value: `${completedTopics} / ${totalTopics}`,
+      sub: `${topicRate.toFixed(1)}% completed (MC & DA)`,
       color: 'var(--accent-green)',
       icon: <CheckCircle2 size={16} color="var(--accent-green)" />
     },
     {
-      title: 'Exam Series Readiness',
-      value: `${overallRate.toFixed(1)}%`,
-      sub: overallRate >= 80 ? 'Exam Ready!' : overallRate >= 50 ? 'Strong Progress' : 'Revision In Progress',
-      color: overallRate >= 75 ? 'var(--accent-green)' : overallRate >= 40 ? 'var(--accent-yellow)' : 'var(--accent-peach)',
-      icon: <Award size={16} color="var(--accent-yellow)" />
+      title: 'Jan & GATE Playlists',
+      value: `${completedVideos} / ${totalVideos}`,
+      sub: totalVideos > 0 ? `${videoRate.toFixed(1)}% videos watched` : 'Curated playlists ready',
+      color: 'var(--accent-blue)',
+      icon: <Video size={16} color="var(--accent-blue)" />
     },
     {
       title: 'Immediate Target',
       value: nextExam ? `${nextExam.code || nextExam.subject} (${nextExam.displayDate})` : 'All Completed!',
-      sub: nextExam
-        ? `Next Target • ${nextSubjectStats?.totalTopics || 0} Topics in Syllabus`
-        : 'All 8 examinations concluded',
+      sub: nextExam ? `Next Focus • ${nextExam.subject}` : 'All milestones concluded',
       color: 'var(--accent-red)',
       icon: <Flame size={16} color="var(--accent-red)" />
     }
@@ -45,14 +39,14 @@ export default function OverallProgressSummary({
     <div className="card" style={{ padding: '1rem' }}>
       <div style={{ marginBottom: '0.85rem' }}>
         <h3 style={{ fontSize: '0.98rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.4rem', margin: 0 }}>
-          <Target size={16} color="var(--accent-blue)" /> Exam Series Readiness & Syllabus Mastery
+          <Target size={16} color="var(--accent-blue)" /> Unified Exam &amp; GATE Readiness Summary
         </h3>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.78rem', margin: '0.2rem 0 0' }}>
-          Real-time syllabus completion across all 8 upcoming university examinations:
+          Combined progress across December syllabus checklists and January / GATE playlists:
         </p>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.75rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.75rem' }}>
         {cards.map((c, i) => (
           <div
             key={i}

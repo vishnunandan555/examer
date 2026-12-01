@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-11-19T09:43:00+05:30",
-  "lastUpdatedDisplay": "2026-11-23 23:45 IST",
+  "lastUpdatedDisplay": "2026-12-01 20:00 IST",
   "examTimetable": [
     {
       "date": "2026-11-16",
@@ -2923,8 +2923,8 @@
       "id": "mc",
       "title": "Microcontrollers & Embedded Systems",
       "code": "CST309",
-      "examDate": "2026-12-04",
-      "displayDate": "Dec 04, 2026",
+      "examDate": "2026-12-03",
+      "displayDate": "Dec 3, 2026",
       "semester": "S5 Theory",
       "color": "var(--accent-peach)",
       "examFormat": "Part A: 8 questions x 3 marks = 24 marks (all compulsory). Part B: 4 modules x 9 marks = 36 marks (choice per module). Total = 60 marks (2.5 Hrs).",
@@ -3471,7 +3471,7 @@
       "title": "Data Analytics",
       "code": "CST311",
       "examDate": "2026-12-07",
-      "displayDate": "Dec 07, 2026",
+      "displayDate": "Dec 7, 2026",
       "semester": "S5 Theory",
       "color": "var(--accent-yellow)",
       "examFormat": "Part A: 8 questions x 3 marks = 24 marks (all compulsory). Part B: 4 modules x 9 marks = 36 marks (choice per module). Total = 60 marks (2.5 Hrs).",
