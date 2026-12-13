@@ -25,7 +25,7 @@ export default function ExamTimetable({
             <Calendar size={16} color="var(--accent-blue)" /> Supply Examination Schedule
           </h3>
           <p style={{ color: 'var(--text-dim)', fontSize: '0.75rem', margin: '0.2rem 0 0' }}>
-            COA • OS • DBMS Supply timeline • Dynamic live countdown
+            DBMS • OS • COA Forenoon timeline (2024 Scheme) • Dynamic live countdown
           </p>
         </div>
         <span className="badge badge-optional mono">Updated: {lastUpdatedDisplay}</span>
@@ -85,7 +85,7 @@ export default function ExamTimetable({
                         <Check size={12} /> Completed
                       </span>
                     ) : countdown.isLive ? (
-                      <span className="badge badge-critical mono">Live Now (Ends 4 PM)</span>
+                      <span className="badge badge-critical mono">Live Now (Ends 12:30 PM)</span>
                     ) : (
                       <span
                         className="mono"

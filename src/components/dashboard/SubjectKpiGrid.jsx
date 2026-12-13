@@ -1,6 +1,6 @@
 import React from 'react';
 import { AlertTriangle, ArrowRight, Clock, Sparkles, BookOpen, Video } from 'lucide-react';
-import { getExamCountdown, formatTime } from '../../utils/timeUtils';
+import { getExamCountdown, formatTime, formatShortDuration } from '../../utils/timeUtils';
 
 const DEC_METADATA = {
   mc: { badgeClass: 'badge-theory', accentColor: 'var(--accent-purple)', typeLabel: 'S5 Theory • Syllabus' },
@@ -219,7 +219,7 @@ export default function SubjectKpiGrid({
             <div style={{ margin: '0.75rem 0' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', marginBottom: '0.25rem' }}>
                 <span style={{ color: 'var(--text-muted)' }}>
-                  {m.completedHrs.toFixed(1)}h / {m.totalHrs.toFixed(1)}h ({m.completedVids}/{m.totalVids} vids)
+                  {formatShortDuration(m.completedHrs)} / {formatShortDuration(m.totalHrs)} ({m.completedVids}/{m.totalVids} vids)
                 </span>
                 <span className="mono" style={{ color: card.accentColor, fontWeight: 700 }}>
                   {m.hoursRate.toFixed(1)}%
@@ -273,7 +273,7 @@ export default function SubjectKpiGrid({
                   <span style={{ fontSize: '0.68rem', color: 'var(--text-dim)' }}>Need:</span>
                   <strong style={{ color: m.paceColor, display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }} className="mono">
                     {m.hasWarning && <AlertTriangle size={12} color="#f87171" />}
-                    {m.pace.toFixed(1)} hrs/day
+                    {formatShortDuration(m.pace)}/day
                   </strong>
                 </div>
               </div>
@@ -293,12 +293,12 @@ export default function SubjectKpiGrid({
                   <span>
                     Today:{' '}
                     <strong style={{ color: card.prediction.todayVids > 0 ? 'var(--accent-green)' : 'var(--text-muted)' }} className="mono">
-                      +{card.prediction.todayHrs.toFixed(1)}h
+                      +{formatShortDuration(card.prediction.todayHrs)}
                     </strong>
                   </span>
                   <span className="mono" style={{ color: card.prediction.onTrack === false ? 'var(--accent-peach)' : 'var(--text-muted)' }}>
                     {card.prediction.etaDateLabel
-                      ? `ETA: ${card.prediction.etaDateLabel} (${card.prediction.predictedDays}d @ ${card.prediction.avgHrsPerDay.toFixed(1)}h/d)`
+                      ? `ETA: ${card.prediction.etaDateLabel} (${card.prediction.predictedDays}d @ ${formatShortDuration(card.prediction.avgHrsPerDay)}/d)`
                       : `3h/d: ${card.prediction.proj3hDays}d • 5h/d: ${card.prediction.proj5hDays}d`}
                   </span>
                 </div>
@@ -369,7 +369,7 @@ export default function SubjectKpiGrid({
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.65rem' }}>
           <Sparkles size={15} color="var(--accent-peach)" />
           <h3 style={{ fontSize: '0.9rem', fontWeight: 800, margin: 0, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-            Supply Exams (COA • OS • DBMS)
+            Supply Exams (DBMS • OS • COA)
           </h3>
           <span className="badge badge-theory" style={{ fontSize: '0.6rem' }}>YT PLAYLIST</span>
         </div>

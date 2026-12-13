@@ -1,5 +1,6 @@
 import React from 'react';
 import { Target, CheckCircle2, Flame, Video, TrendingUp } from 'lucide-react';
+import { formatShortDuration } from '../../utils/timeUtils';
 
 export default function OverallProgressSummary({
   totalVideos,
@@ -31,20 +32,20 @@ export default function OverallProgressSummary({
       : 'Completed';
 
   const etaSub = p.hasLivePace
-    ? `At ${p.avgHrsPerDay.toFixed(1)}h/day (${p.avgVidsPerDay.toFixed(1)} vids/day)`
+    ? `At ${formatShortDuration(p.avgHrsPerDay)}/day (${p.avgVidsPerDay.toFixed(1)} vids/day)`
     : `At 5h/day (${p.proj5hDays}d) • 3h/day (${p.proj3hDays}d)`;
 
   const cards = [
     {
       title: 'Total Watch Progress',
-      value: `${p.completedHrs.toFixed(1)}h / ${p.totalHrs.toFixed(1)}h`,
+      value: `${formatShortDuration(p.completedHrs)} / ${formatShortDuration(p.totalHrs)}`,
       sub: `${completedVideos} / ${totalVideos} videos (${p.hoursRate.toFixed(1)}% by duration • ${videoRate.toFixed(1)}% count)`,
       color: 'var(--accent-blue)',
       icon: <Video size={16} color="var(--accent-blue)" />
     },
     {
       title: "Today's Progress",
-      value: `+${p.todayHrs.toFixed(1)}h`,
+      value: `+${formatShortDuration(p.todayHrs)}`,
       sub: p.todayVids > 0 ? `${p.todayVids} video${p.todayVids === 1 ? '' : 's'} completed today` : 'Tick a video to log today’s pace',
       color: 'var(--accent-green)',
       icon: <CheckCircle2 size={16} color="var(--accent-green)" />
@@ -80,8 +81,8 @@ export default function OverallProgressSummary({
       <div style={{ marginBottom: '0.9rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.74rem', marginBottom: '0.3rem' }}>
           <span style={{ color: 'var(--text-muted)' }}>
-            Combined Duration: <strong>{p.completedHrs.toFixed(1)}h</strong> watched •{' '}
-            <strong>{p.remainingHrs.toFixed(1)}h</strong> remaining
+            Combined Duration: <strong>{formatShortDuration(p.completedHrs)}</strong> watched •{' '}
+            <strong>{formatShortDuration(p.remainingHrs)}</strong> remaining
           </span>
           <span className="mono" style={{ color: 'var(--accent-blue)', fontWeight: 700 }}>
             {p.hoursRate.toFixed(1)}%

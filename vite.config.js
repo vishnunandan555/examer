@@ -33,7 +33,7 @@ export default defineConfig(({ mode }) => {
         output: {
           manualChunks: {
             vendor: ['react', 'react-dom', 'lucide-react'],
-            syllabus: ['./src/data/syllabus_data.json'],
+            playlists: ['./src/data/playlist_data.json'],
           },
         },
       },

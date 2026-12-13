@@ -1,29 +1,25 @@
-// Normalized base timeline for KTU 2026 Examination Series
-export const CURRENT_TIMELINE_DATE = new Date('2026-11-23T23:31:00+05:30');
-
 /**
  * Returns the current date/time normalized to IST.
  */
 export function getCurrentIST() {
   const now = new Date();
-  return now.getFullYear() >= 2026 ? now : new Date('2026-12-01T20:00:00+05:30');
+  return now.getFullYear() >= 2026 ? now : new Date('2026-12-13T15:00:00+05:30');
 }
 
 /**
  * Checks whether an exam is completed.
- * Afternoon exams conclude at 4:00 PM (16:00) IST on the exam day.
+ * 2024 Scheme Forenoon exams conclude at 12:30 PM (12:30) IST on the exam day.
  */
 export function isExamCompleted(dateStr) {
   if (!dateStr) return false;
   const current = getCurrentIST();
-  const cutoff = new Date(`${dateStr}T16:00:00+05:30`);
+  const cutoff = new Date(`${dateStr}T12:30:00+05:30`);
   return current.getTime() >= cutoff.getTime();
 }
 
 /**
  * Returns a comprehensive, dynamic countdown object to the exam session.
- * Standard KTU afternoon exams begin at 1:30 PM (13:30 IST) and conclude at 4:00 PM (16:00 IST).
- * Dynamically switches from days (e.g. "3.5d", "1.2d") to hours (e.g. "13h 45m") to minutes ("35m").
+ * Forenoon exams begin at 9:30 AM (09:30 IST) and conclude at 12:30 PM (12:30 IST).
  */
 export function getExamCountdown(dateStr) {
   if (!dateStr) {
@@ -42,10 +38,10 @@ export function getExamCountdown(dateStr) {
   }
 
   const current = getCurrentIST();
-  const examStart = new Date(`${dateStr}T13:30:00+05:30`);
-  const examEnd = new Date(`${dateStr}T16:00:00+05:30`);
+  const examStart = new Date(`${dateStr}T09:30:00+05:30`);
+  const examEnd = new Date(`${dateStr}T12:30:00+05:30`);
 
-  // Past 4:00 PM on exam day -> Concluded
+  // Past 12:30 PM on exam day -> Concluded
   if (current.getTime() >= examEnd.getTime()) {
     return {
       totalMs: 0,
@@ -61,7 +57,7 @@ export function getExamCountdown(dateStr) {
     };
   }
 
-  // Between 1:30 PM and 4:00 PM on exam day -> Live session
+  // Between 9:30 AM and 12:30 PM on exam day -> Live session
   if (current.getTime() >= examStart.getTime() && current.getTime() < examEnd.getTime()) {
     const remLiveMins = Math.max(1, Math.floor((examEnd.getTime() - current.getTime()) / (1000 * 60)));
     return {
@@ -79,7 +75,6 @@ export function getExamCountdown(dateStr) {
   }
 
   const diffMs = Math.max(0, examStart.getTime() - current.getTime());
-  const totalSeconds = Math.floor(diffMs / 1000);
   const totalMinutes = Math.floor(diffMs / (1000 * 60));
   const totalHours = diffMs / (1000 * 60 * 60);
   const fractionalDays = Number((totalHours / 24).toFixed(1));
@@ -121,7 +116,6 @@ export function getExamCountdown(dateStr) {
 
 /**
  * Calculates remaining days from today to the given exam date string (YYYY-MM-DD).
- * Returns fractional days for accurate study pace calculation.
  */
 export function getDaysLeft(dateStr) {
   const cd = getExamCountdown(dateStr);
@@ -131,7 +125,6 @@ export function getDaysLeft(dateStr) {
 
 /**
  * Finds the next upcoming actionable uncompleted exam from the timetable.
- * Skips special lightweight courses (e.g., MOOC) that have no study tracker.
  */
 export function getNextUpcomingExam(timetable = []) {
   for (const item of timetable) {
@@ -143,16 +136,37 @@ export function getNextUpcomingExam(timetable = []) {
 }
 
 /**
- * Formats hours into hrs or Days depending on user preference.
- * Study pace is excluded from days conversion per AGENTS.md.
+ * Formats hours into mins (< 1 hr), hrs, or Days depending on user preference.
  */
 export function formatTime(hours, timeUnitMode = 'hrs') {
-  if (hours === undefined || hours === null || isNaN(hours)) return '0.0 hrs';
-  if (timeUnitMode === 'days') {
-    if (hours > 12.0) {
-      return `${(hours / 24).toFixed(1)} Days`;
-    }
-    return `${hours.toFixed(1)} hrs`;
+  if (hours === undefined || hours === null || isNaN(hours) || hours <= 0) return '0 mins';
+  if (hours < 1) {
+    return `${Math.max(1, Math.round(hours * 60))} mins`;
+  }
+  if (timeUnitMode === 'days' && hours > 12.0) {
+    return `${(hours / 24).toFixed(1)} Days`;
   }
   return `${hours.toFixed(1)} hrs`;
+}
+
+/**
+ * Compact duration formatter for hours: shows minutes (< 1 hr) as "45m" or hours as "1.5h".
+ */
+export function formatShortDuration(hours) {
+  if (hours === undefined || hours === null || isNaN(hours) || hours <= 0) return '0m';
+  if (hours < 1) {
+    return `${Math.max(1, Math.round(hours * 60))}m`;
+  }
+  return `${hours.toFixed(1)}h`;
+}
+
+/**
+ * Compact duration formatter for video minutes: shows "< 60m" as "45m", ">= 60m" as "1.3h".
+ */
+export function formatDurationMinutes(minutes) {
+  if (minutes === undefined || minutes === null || isNaN(minutes) || minutes <= 0) return '0m';
+  if (minutes < 60) {
+    return `${Math.max(1, Math.round(minutes))}m`;
+  }
+  return `${(minutes / 60).toFixed(1)}h`;
 }

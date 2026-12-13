@@ -1,7 +1,7 @@
 import React from 'react';
 import { CheckCircle2, Circle, ExternalLink } from 'lucide-react';
 import { getItemKey } from '../../utils/metricsUtils';
-import { formatTime } from '../../utils/timeUtils';
+import { formatDurationMinutes } from '../../utils/timeUtils';
 
 export default function VideoTableDesktop({
   displayedVideos,
@@ -91,10 +91,12 @@ export default function VideoTableDesktop({
                   </td>
 
                   <td style={{ padding: '0.6rem 0.75rem' }} className="mono">
-                    <div>{(item.Duration / 60).toFixed(1)}h</div>
-                    <div style={{ fontSize: '0.68rem', color: 'var(--text-dim)' }}>
-                      {(item.Duration / (60 * playbackSpeed)).toFixed(1)}h @ {playbackSpeed}x
-                    </div>
+                    <div>{formatDurationMinutes(item.Duration)}</div>
+                    {playbackSpeed !== 1 && (
+                      <div style={{ fontSize: '0.68rem', color: 'var(--text-dim)' }}>
+                        {formatDurationMinutes(item.Duration / playbackSpeed)} @ {playbackSpeed}x
+                      </div>
+                    )}
                   </td>
 
                   <td style={{ padding: '0.6rem 0.75rem' }}>

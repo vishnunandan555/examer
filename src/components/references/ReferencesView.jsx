@@ -4,37 +4,37 @@ import { BookOpen, Video, Clock, Info, Layers } from 'lucide-react';
 export default function ReferencesView({ lastUpdatedDisplay }) {
   const activeSupplies = [
     {
-      code: 'COA',
-      title: 'Computer Organization & Architecture',
-      type: 'Supply • YT Playlist',
-      targetDate: 'Jan 13, 2027',
-      note: 'COA 2.0 by Vishvadeep Gothi — 70 lectures (66.7 hrs) linked via YT Playlist.',
-      color: 'var(--accent-yellow)'
+      code: 'PCCST402',
+      title: 'Database Management Systems (DBMS)',
+      type: 'Forenoon • YT Playlist',
+      targetDate: 'Jan 8, 2027 (Fri • FN)',
+      note: 'Complete DBMS Playlist — 225 lectures (44.3 hrs) linked via YT Playlist.',
+      color: 'var(--accent-peach)'
     },
     {
-      code: 'OS',
-      title: 'Operating Systems',
-      type: 'Supply • YT Playlist',
-      targetDate: 'Jan 11, 2027',
+      code: 'PCCST403',
+      title: 'Operating Systems (OS)',
+      type: 'Forenoon • YT Playlist',
+      targetDate: 'Jan 11, 2027 (Mon • FN)',
       note: 'Operating System by Vishvadeep Gothi — 62 lectures (52.7 hrs) linked via YT Playlist.',
       color: 'var(--accent-red)'
     },
     {
-      code: 'DBMS',
-      title: 'Database Management Systems',
-      type: 'Supply • YT Playlist',
-      targetDate: 'Jan 8, 2027',
-      note: 'Complete DBMS Playlist — 225 lectures (44.3 hrs) linked via YT Playlist.',
-      color: 'var(--accent-peach)'
+      code: 'PBCST404',
+      title: 'Computer Organization & Architecture (COA)',
+      type: 'Forenoon • YT Playlist',
+      targetDate: 'Jan 13, 2027 (Wed • FN)',
+      note: 'COA 2.0 by Vishvadeep Gothi — 70 lectures (66.7 hrs) linked via YT Playlist.',
+      color: 'var(--accent-yellow)'
     }
   ];
 
   const futureWatchlist = [
     {
-      code: 'HUT200',
-      shortName: 'Economics',
+      code: 'UCHUT346/347',
+      shortName: 'Economics / Ethics',
       title: 'Engineering Economics & Ethics',
-      semester: 'S3 Supply (Possible)',
+      semester: 'Jan 18, 2027 (Mon • FN)',
       color: 'var(--accent-pink)'
     },
     {

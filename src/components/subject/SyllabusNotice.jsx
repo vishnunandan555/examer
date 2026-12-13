@@ -1,7 +1,7 @@
 import React from 'react';
-import { Info, BookOpen } from 'lucide-react';
+import { Info } from 'lucide-react';
 
-export default function SyllabusNotice({ activeTab, subjectData, onOpenSyllabusModal }) {
+export default function SyllabusNotice({ subjectData }) {
   return (
     <div
       className="card"
@@ -22,28 +22,10 @@ export default function SyllabusNotice({ activeTab, subjectData, onOpenSyllabusM
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
         <Info size={14} color="var(--accent-blue)" style={{ flexShrink: 0 }} />
         <span>
-          <strong>{subjectData?.title || 'Subject'} Curriculum Note:</strong>{' '}
-          {subjectData?.sourceNote || 'Structured for GATE and university curriculum mastery.'}
+          <strong>{subjectData?.title || 'Subject'} ({subjectData?.code}):</strong>{' '}
+          {subjectData?.sourceNote || 'YT Playlist completion track.'}
         </span>
       </div>
-
-      <button
-        onClick={onOpenSyllabusModal}
-        style={{
-          background: 'none',
-          border: 'none',
-          color: 'var(--accent-blue)',
-          fontSize: '0.72rem',
-          fontWeight: 600,
-          cursor: 'pointer',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.25rem',
-          padding: 0
-        }}
-      >
-        <BookOpen size={12} /> View Syllabus Details
-      </button>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import React from 'react';
 import { CheckCircle2, Circle, ExternalLink } from 'lucide-react';
 import { getItemKey } from '../../utils/metricsUtils';
+import { formatDurationMinutes } from '../../utils/timeUtils';
 
 export default function VideoCardMobile({
   displayedVideos,
@@ -64,10 +65,12 @@ export default function VideoCardMobile({
                 </div>
 
                 <div className="mono" style={{ fontSize: '0.72rem', color: 'var(--text-dim)', textAlign: 'right', whiteSpace: 'nowrap' }}>
-                  <div>{(item.Duration / 60).toFixed(1)}h</div>
-                  <div style={{ fontSize: '0.62rem' }}>
-                    {(item.Duration / (60 * playbackSpeed)).toFixed(1)}h @ {playbackSpeed}x
-                  </div>
+                  <div>{formatDurationMinutes(item.Duration)}</div>
+                  {playbackSpeed !== 1 && (
+                    <div style={{ fontSize: '0.62rem' }}>
+                      {formatDurationMinutes(item.Duration / playbackSpeed)} @ {playbackSpeed}x
+                    </div>
+                  )}
                 </div>
               </div>
 

@@ -11,21 +11,12 @@ import {
   EyeOff
 } from 'lucide-react';
 import { getExamCountdown } from '../../utils/timeUtils';
-import { DECEMBER_SYLLABUS_IDS, PLAYLIST_SUBJECTS } from '../../config/subjects';
-import syllabusData from '../../data/syllabus_data.json';
+import { PLAYLIST_SUBJECTS } from '../../config/subjects';
 
 const ICON_MAP = {
-  mc: <Cpu size={13} color="var(--accent-purple)" />,
-  da: <BarChart3 size={13} color="var(--accent-cyan)" />,
   dbms: <HardDrive size={13} color="var(--accent-peach)" />,
   os: <Cpu size={13} color="var(--accent-red)" />,
-  coa: <Flame size={13} color="var(--accent-yellow)" />,
-  gate: <GraduationCap size={13} color="var(--accent-green)" />
-};
-
-const SHORT_MAP = {
-  mc: 'MC',
-  da: 'DA'
+  coa: <Flame size={13} color="var(--accent-yellow)" />
 };
 
 export default function NavigationTabs({
@@ -34,38 +25,17 @@ export default function NavigationTabs({
   showCompletedExams = false,
   setShowCompletedExams
 }) {
-  // 1. December Syllabus Subjects (MC, DA)
-  const decTabs = DECEMBER_SYLLABUS_IDS
-    .map((key) => {
-      const subj = syllabusData.subjects?.[key];
-      if (!subj) return null;
-      const countdown = getExamCountdown(subj.examDate);
-      return {
-        id: key,
-        label: SHORT_MAP[key] || subj.code,
-        fullTitle: `${subj.title} (${subj.code}) • ${subj.displayDate} — ${countdown.formatted}`,
-        badge: countdown.badgeText,
-        isCompleted: countdown.isCompleted,
-        isTop: false,
-        icon: ICON_MAP[key]
-      };
-    })
-    .filter(Boolean);
-
-  // 2. January & GATE Playlist Subjects
-  const playlistTabs = PLAYLIST_SUBJECTS.map((sub) => {
+  const combinedSubjectTabs = PLAYLIST_SUBJECTS.map((sub) => {
     const countdown = getExamCountdown(sub.examDate);
     return {
       id: sub.id,
       label: sub.shortName,
-      fullTitle: `${sub.title} • ${sub.displayDate} — ${countdown.formatted}`,
+      fullTitle: `${sub.title} (${sub.code}) • ${sub.displayDate} — ${countdown.formatted}`,
       badge: countdown.badgeText,
       isCompleted: countdown.isCompleted,
       icon: ICON_MAP[sub.id]
     };
   });
-
-  const combinedSubjectTabs = [...decTabs, ...playlistTabs];
   const completedCount = combinedSubjectTabs.filter((t) => t.isCompleted).length;
   const visibleSubjectTabs = combinedSubjectTabs.filter((t) => showCompletedExams || !t.isCompleted);
 

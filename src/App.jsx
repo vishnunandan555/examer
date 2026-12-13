@@ -1,9 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import syllabusData from './data/syllabus_data.json';
 import playlistData from './data/playlist_data.json';
-import { DECEMBER_SYLLABUS_IDS, PLAYLIST_SUBJECTS, UNIFIED_TIMETABLE } from './config/subjects';
+import { PLAYLIST_SUBJECTS, UNIFIED_TIMETABLE } from './config/subjects';
 import { getDaysLeft, isExamCompleted, getNextUpcomingExam } from './utils/timeUtils';
-import { getSubjectSyllabusStats } from './utils/syllabusUtils';
 import {
   getItemKey,
   getSubjectStats,
@@ -18,11 +16,9 @@ import Navbar from './components/common/Navbar';
 import NavigationTabs from './components/common/NavigationTabs';
 import PasscodeModal from './components/common/PasscodeModal';
 import SettingsModal from './components/common/SettingsModal';
-import SyllabusModal from './components/common/SyllabusModal';
 
 // Views
 import DashboardView from './components/dashboard/DashboardView';
-import SubjectSyllabusView from './components/syllabus/SubjectSyllabusView';
 import SubjectView from './components/subject/SubjectView';
 import ReferencesView from './components/references/ReferencesView';
 
@@ -116,7 +112,6 @@ export default function App() {
 
   // Modal Dialogs State
   const [showSettingsModal, setShowSettingsModal] = useState(false);
-  const [expandedSyllabus, setExpandedSyllabus] = useState(false);
 
   // Progressive Web App (PWA) Install Prompt
   const [deferredPrompt, setDeferredPrompt] = useState(null);
@@ -227,25 +222,7 @@ export default function App() {
     return () => clearInterval(timer);
   }, []);
 
-  // 1. December Syllabus Subjects (MC, DA)
-  const syllabusSubjects = useMemo(() => {
-    const map = {};
-    if (!syllabusData?.subjects) return map;
-
-    DECEMBER_SYLLABUS_IDS.forEach((key) => {
-      const subj = syllabusData.subjects[key];
-      if (!subj) return;
-      const days = getDaysLeft(subj.examDate);
-      map[key] = {
-        data: subj,
-        days,
-        stats: getSubjectSyllabusStats(subj, completedMap, days)
-      };
-    });
-    return map;
-  }, [completedMap, liveTick]);
-
-  // Supply Playlist Subjects (COA, OS, DBMS)
+  // Supply Playlist Subjects (DBMS, OS, COA)
   const playlists = useMemo(() => {
     return {
       coa: playlistData.coa || [],
@@ -287,20 +264,14 @@ export default function App() {
   // Auto-redirect to dashboard if user is viewing a concluded exam while past exams are hidden
   useEffect(() => {
     if (!showCompletedExams && activeTab !== 'dashboard' && activeTab !== 'references') {
-      const syl = syllabusData.subjects?.[activeTab];
       const pl = PLAYLIST_SUBJECTS.find((s) => s.id === activeTab);
-      const dateStr = syl?.examDate || pl?.examDate;
-      if (dateStr && isExamCompleted(dateStr)) {
+      if (pl?.examDate && isExamCompleted(pl.examDate)) {
         setActiveTab('dashboard');
       }
     }
   }, [showCompletedExams, activeTab]);
 
-  // Active Subject Resolution (either Syllabus or Playlist)
-  const currentSyllabusSubject = DECEMBER_SYLLABUS_IDS.includes(activeTab)
-    ? syllabusSubjects[activeTab]
-    : null;
-
+  // Active Playlist Subject Resolution
   const currentPlaylistSubject = useMemo(() => {
     return playlistSubjects.find((s) => s.id === activeTab) || null;
   }, [activeTab, playlistSubjects]);
@@ -575,7 +546,6 @@ export default function App() {
       <main style={{ maxWidth: '1440px', width: '100%', margin: '1rem auto', padding: '0 1rem', flex: 1 }}>
         {activeTab === 'dashboard' && (
           <DashboardView
-            syllabusSubjects={syllabusSubjects}
             playlistSubjects={playlistSubjects}
             timeUnitMode={timeUnitMode}
             toggleTimeUnit={toggleTimeUnit}
@@ -588,22 +558,6 @@ export default function App() {
               setActiveTab(tabId);
               setSelectedModule('ALL');
             }}
-          />
-        )}
-
-        {currentSyllabusSubject && (
-          <SubjectSyllabusView
-            subject={currentSyllabusSubject.data}
-            daysLeft={currentSyllabusSubject.days}
-            stats={currentSyllabusSubject.stats}
-            completedMap={completedMap}
-            animatingOutKeys={animatingOutKeys}
-            onToggleComplete={toggleSyllabusComplete}
-            onToggleSubtopic={toggleSubtopic}
-            onMarkBatch={markSyllabusBatch}
-            showCompleted={showCompleted}
-            setShowCompleted={setShowCompleted}
-            lastUpdatedDisplay={syllabusData.lastUpdatedDisplay}
           />
         )}
 
@@ -623,7 +577,6 @@ export default function App() {
             showCompleted={showCompleted}
             setShowCompleted={setShowCompleted}
             lastUpdatedDisplay={playlistData.lastUpdatedDisplay}
-            onOpenSyllabusModal={() => setExpandedSyllabus(true)}
           />
         )}
 
@@ -646,11 +599,6 @@ export default function App() {
         cloudMsg={cloudMsg}
         onInstallApp={handleInstallApp}
         canInstall={!!deferredPrompt}
-      />
-
-      <SyllabusModal
-        isOpen={expandedSyllabus}
-        onClose={() => setExpandedSyllabus(false)}
       />
     </div>
   );

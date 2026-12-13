@@ -1,5 +1,5 @@
 import React from 'react';
-import { formatTime, getExamCountdown } from '../../utils/timeUtils';
+import { formatTime, formatShortDuration, getExamCountdown } from '../../utils/timeUtils';
 
 export default function SubjectHeaderBanner({
   subjectData,
@@ -34,9 +34,9 @@ export default function SubjectHeaderBanner({
         {hasVideos ? (
           <>
             <div style={{ fontSize: '1.25rem', fontWeight: 800, margin: '0.1rem 0' }} className="mono">
-              {subjectData.metrics?.completedHrs?.toFixed(1) || '0.0'}h{' '}
+              {formatShortDuration(subjectData.metrics?.completedHrs)}{' '}
               <span style={{ color: 'var(--text-dim)', fontWeight: 400 }}>/</span>{' '}
-              {subjectData.metrics?.totalHrs?.toFixed(1) || '0.0'}h{' '}
+              {formatShortDuration(subjectData.metrics?.totalHrs)}{' '}
               <span style={{ fontSize: '0.85rem', color: 'var(--accent-green)', fontWeight: 600 }}>
                 ({(subjectData.metrics?.hoursRate || 0).toFixed(1)}%)
               </span>
@@ -47,10 +47,10 @@ export default function SubjectHeaderBanner({
             </div>
             {subjectData.prediction && (
               <div style={{ fontSize: '0.7rem', color: 'var(--text-dim)', marginTop: '0.15rem', whiteSpace: 'nowrap' }} className="mono">
-                Today: +{subjectData.prediction.todayHrs.toFixed(1)}h ({subjectData.prediction.todayVids}v) •{' '}
+                Today: +{formatShortDuration(subjectData.prediction.todayHrs)} ({subjectData.prediction.todayVids}v) •{' '}
                 {subjectData.prediction.etaDateLabel
                   ? `ETA: ${subjectData.prediction.etaDateLabel} (${subjectData.prediction.predictedDays}d)`
-                  : `Need: ${subjectData.metrics?.pace?.toFixed(1) || '0.0'}h/d`}
+                  : `Need: ${formatShortDuration(subjectData.metrics?.pace)}/d`}
               </div>
             )}
           </>

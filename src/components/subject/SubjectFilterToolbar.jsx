@@ -132,12 +132,13 @@ export default function SubjectFilterToolbar({
         </button>
 
         <button
+          type="button"
           onClick={() => setShowCompleted((prev) => !prev)}
-          title={showCompleted ? 'Click to hide completed videos' : 'Click to show all completed videos'}
+          title={showCompleted ? 'Click to hide completed videos' : 'Click to show completed videos'}
           style={{
-            backgroundColor: showCompleted ? 'rgba(56, 189, 248, 0.12)' : 'var(--bg-active)',
-            border: showCompleted ? '1px solid var(--accent-blue)' : '1px solid var(--border-default)',
-            color: showCompleted ? 'var(--accent-blue)' : 'var(--text-dim)',
+            backgroundColor: showCompleted ? 'rgba(56, 189, 248, 0.14)' : 'rgba(248, 113, 113, 0.1)',
+            border: showCompleted ? '1px solid var(--accent-blue)' : '1px solid rgba(248, 113, 113, 0.35)',
+            color: showCompleted ? 'var(--accent-blue)' : 'var(--accent-red)',
             borderRadius: '4px',
             padding: '0.25rem 0.55rem',
             fontSize: '0.72rem',
@@ -145,12 +146,12 @@ export default function SubjectFilterToolbar({
             display: 'flex',
             alignItems: 'center',
             gap: '0.3rem',
-            fontWeight: showCompleted ? 600 : 400,
+            fontWeight: 600,
             transition: 'all 0.15s ease'
           }}
         >
           {showCompleted ? <Eye size={12} /> : <EyeOff size={12} />}
-          <span>Show Completed</span>
+          <span>{showCompleted ? 'Completed: Shown' : 'Completed: Hidden'}</span>
         </button>
       </div>
     </div>
