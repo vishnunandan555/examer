@@ -358,7 +358,7 @@ export default function SubjectKpiGrid({
             </h3>
             <span className="badge badge-core" style={{ fontSize: '0.6rem' }}>MC • DA</span>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '0.85rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))', gap: '0.85rem' }}>
             {decCards.map(renderSyllabusCard)}
           </div>
         </div>
@@ -373,7 +373,7 @@ export default function SubjectKpiGrid({
           </h3>
           <span className="badge badge-theory" style={{ fontSize: '0.6rem' }}>YT PLAYLIST</span>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '0.85rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))', gap: '0.85rem' }}>
           {supplyCards.map(renderPlaylistCard)}
         </div>
       </div>

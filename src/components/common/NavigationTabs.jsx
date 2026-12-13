@@ -43,6 +43,12 @@ export default function NavigationTabs({
     { id: 'dashboard', label: 'Dashboard', icon: <Layers size={13} />, fullTitle: 'Main Overview' },
     ...visibleSubjectTabs,
     {
+      id: 'analytics',
+      label: 'Analytics',
+      icon: <BarChart3 size={13} color="var(--accent-blue)" />,
+      fullTitle: 'Progress Analytics, Pace Simulator & Finish Predictions'
+    },
+    {
       id: 'references',
       label: 'About & Syllabi',
       icon: <FileText size={13} color="var(--accent-purple)" />,

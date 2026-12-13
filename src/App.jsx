@@ -20,6 +20,7 @@ import SettingsModal from './components/common/SettingsModal';
 // Views
 import DashboardView from './components/dashboard/DashboardView';
 import SubjectView from './components/subject/SubjectView';
+import AnalyticsView from './components/analytics/AnalyticsView';
 import ReferencesView from './components/references/ReferencesView';
 
 // Production PIN is injected via PIN or VITE_PIN. If missing, no secret works.
@@ -577,6 +578,20 @@ export default function App() {
             showCompleted={showCompleted}
             setShowCompleted={setShowCompleted}
             lastUpdatedDisplay={playlistData.lastUpdatedDisplay}
+          />
+        )}
+
+        {activeTab === 'analytics' && (
+          <AnalyticsView
+            playlistSubjects={playlistSubjects}
+            overallPrediction={overallPrediction}
+            completedMap={completedMap}
+            completionLog={completionLog}
+            lastUpdatedDisplay={playlistData.lastUpdatedDisplay}
+            onNavigate={(tabId) => {
+              setActiveTab(tabId);
+              setSelectedModule('ALL');
+            }}
           />
         )}
 

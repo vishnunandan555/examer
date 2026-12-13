@@ -295,3 +295,63 @@ export function computeOverallPrediction(playlistSubjects = [], completedMap = {
     ...pace
   };
 }
+
+/**
+ * Computes per-module duration & video completion breakdown for a subject's playlist.
+ */
+export function computeModuleBreakdown(list = [], completedMap = {}) {
+  const map = new Map();
+
+  list.forEach((v) => {
+    const mod = v.Module || 'General';
+    if (!map.has(mod)) {
+      map.set(mod, { module: mod, totalVids: 0, completedVids: 0, totalMins: 0, completedMins: 0 });
+    }
+    const entry = map.get(mod);
+    entry.totalVids += 1;
+    entry.totalMins += v.Duration || 0;
+    if (completedMap[getItemKey(v)]) {
+      entry.completedVids += 1;
+      entry.completedMins += v.Duration || 0;
+    }
+  });
+
+  return Array.from(map.values()).map((m) => ({
+    ...m,
+    totalHrs: m.totalMins / 60,
+    completedHrs: m.completedMins / 60,
+    remainingHrs: Math.max(0, (m.totalMins - m.completedMins) / 60),
+    rate: m.totalMins > 0 ? (m.completedMins / m.totalMins) * 100 : 0
+  }));
+}
+
+/**
+ * Aggregates completed videos by IST date (YYYY-MM-DD) for daily watch history.
+ */
+export function computeDailyHistory(playlistSubjects = [], completedMap = {}, completionLog = {}) {
+  const dayMap = new Map();
+
+  playlistSubjects.forEach((sub) => {
+    (sub.list || []).forEach((v) => {
+      const key = getItemKey(v);
+      const ts = completionLog[key];
+      if (!completedMap[key] || !ts) return;
+
+      const dateKey = getISTDateKey(ts);
+      if (!dayMap.has(dateKey)) {
+        dayMap.set(dateKey, { dateKey, totalMins: 0, totalVids: 0, bySubject: {} });
+      }
+      const entry = dayMap.get(dateKey);
+      entry.totalMins += v.Duration || 0;
+      entry.totalVids += 1;
+      entry.bySubject[sub.shortName] = (entry.bySubject[sub.shortName] || 0) + 1;
+    });
+  });
+
+  return Array.from(dayMap.values())
+    .sort((a, b) => b.dateKey.localeCompare(a.dateKey))
+    .map((d) => ({
+      ...d,
+      totalHrs: d.totalMins / 60
+    }));
+}

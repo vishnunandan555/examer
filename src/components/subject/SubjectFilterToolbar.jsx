@@ -65,10 +65,13 @@ export default function SubjectFilterToolbar({
             backgroundColor: 'var(--bg-overlay)',
             padding: '0.25rem 0.55rem',
             borderRadius: '5px',
-            border: '1px solid var(--border-default)'
+            border: '1px solid var(--border-default)',
+            minWidth: 0,
+            maxWidth: '100%',
+            flex: '1 1 180px'
           }}
         >
-          <Filter size={12} color="var(--text-dim)" />
+          <Filter size={12} color="var(--text-dim)" style={{ flexShrink: 0 }} />
           <select
             value={selectedModule}
             onChange={(e) => setSelectedModule(e.target.value)}
@@ -78,7 +81,10 @@ export default function SubjectFilterToolbar({
               color: 'var(--text-main)',
               fontSize: '0.75rem',
               outline: 'none',
-              cursor: 'pointer'
+              cursor: 'pointer',
+              width: '100%',
+              minWidth: 0,
+              textOverflow: 'ellipsis'
             }}
           >
             <option value="ALL" style={{ background: 'var(--bg-surface)' }}>All Modules</option>

@@ -1,12 +1,13 @@
 import React from 'react';
-import { Target, CheckCircle2, Flame, Video, TrendingUp } from 'lucide-react';
+import { Target, CheckCircle2, Flame, Video, TrendingUp, ArrowRight } from 'lucide-react';
 import { formatShortDuration } from '../../utils/timeUtils';
 
 export default function OverallProgressSummary({
   totalVideos,
   completedVideos,
   nextExam,
-  overallPrediction
+  overallPrediction,
+  onNavigate
 }) {
   const videoRate = totalVideos > 0 ? (completedVideos / totalVideos) * 100 : 0;
   const p = overallPrediction || {
@@ -68,13 +69,36 @@ export default function OverallProgressSummary({
 
   return (
     <div className="card" style={{ padding: '1rem' }}>
-      <div style={{ marginBottom: '0.85rem' }}>
-        <h3 style={{ fontSize: '0.98rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.4rem', margin: 0 }}>
-          <Target size={16} color="var(--accent-blue)" /> Supply Readiness &amp; Completion Prediction
-        </h3>
-        <p style={{ color: 'var(--text-muted)', fontSize: '0.78rem', margin: '0.2rem 0 0' }}>
-          Live duration progress, daily watch pace, and estimated finish dates across COA, OS, and DBMS:
-        </p>
+      <div style={{ marginBottom: '0.85rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
+        <div>
+          <h3 style={{ fontSize: '0.98rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.4rem', margin: 0 }}>
+            <Target size={16} color="var(--accent-blue)" /> Supply Readiness &amp; Completion Prediction
+          </h3>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.78rem', margin: '0.2rem 0 0' }}>
+            Live duration progress, daily watch pace, and estimated finish dates across DBMS, OS, and COA:
+          </p>
+        </div>
+        {onNavigate && (
+          <button
+            type="button"
+            onClick={() => onNavigate('analytics')}
+            style={{
+              background: 'var(--bg-active)',
+              border: '1px solid var(--border-default)',
+              color: 'var(--accent-blue)',
+              padding: '0.3rem 0.65rem',
+              borderRadius: '5px',
+              fontSize: '0.72rem',
+              fontWeight: 600,
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.25rem'
+            }}
+          >
+            <span>Full Analytics</span> <ArrowRight size={12} />
+          </button>
+        )}
       </div>
 
       {/* Combined Duration Progress Bar */}

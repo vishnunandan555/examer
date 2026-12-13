@@ -56,7 +56,7 @@ export default function UrgencyBanner({
         gap: '0.85rem'
       }}
     >
-      <div style={{ flex: '1 1 auto', minWidth: '280px' }}>
+      <div style={{ flex: '1 1 240px', minWidth: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.2rem', flexWrap: 'wrap' }}>
           <span className="badge badge-critical">IMMEDIATE FOCUS</span>
           <h2 style={{ fontSize: '1.05rem', fontWeight: 700, margin: 0 }}>

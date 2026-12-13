@@ -75,6 +75,7 @@ export default function DashboardView({
         completedVideos={completedVideos}
         nextExam={nextExam}
         overallPrediction={overallPrediction}
+        onNavigate={onNavigate}
       />
     </div>
   );

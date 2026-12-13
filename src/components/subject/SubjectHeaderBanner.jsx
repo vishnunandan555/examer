@@ -41,12 +41,12 @@ export default function SubjectHeaderBanner({
                 ({(subjectData.metrics?.hoursRate || 0).toFixed(1)}%)
               </span>
             </div>
-            <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
+            <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
               {subjectData.stats.completedSelectedVideos || 0}/{subjectData.stats.totalVideos} vids • Remaining:{' '}
               <strong style={{ color: 'var(--text-main)' }}>{formatTime(subjectData.stats.remainingTotalHours)}</strong>
             </div>
             {subjectData.prediction && (
-              <div style={{ fontSize: '0.7rem', color: 'var(--text-dim)', marginTop: '0.15rem', whiteSpace: 'nowrap' }} className="mono">
+              <div style={{ fontSize: '0.7rem', color: 'var(--text-dim)', marginTop: '0.15rem' }} className="mono">
                 Today: +{formatShortDuration(subjectData.prediction.todayHrs)} ({subjectData.prediction.todayVids}v) •{' '}
                 {subjectData.prediction.etaDateLabel
                   ? `ETA: ${subjectData.prediction.etaDateLabel} (${subjectData.prediction.predictedDays}d)`
