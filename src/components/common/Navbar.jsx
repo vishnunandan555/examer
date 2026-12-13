@@ -22,6 +22,7 @@ export default function Navbar({
       }}
     >
       <div
+        className="navbar-inner"
         style={{
           maxWidth: '1440px',
           margin: '0 auto',
@@ -34,7 +35,7 @@ export default function Navbar({
         }}
       >
         {/* Brand & Suite Info */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+        <div className="navbar-brand" style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
           <div
             style={{
               width: '28px',
@@ -46,13 +47,14 @@ export default function Navbar({
               alignItems: 'center',
               justifyContent: 'center',
               fontWeight: 800,
-              fontSize: '0.9rem'
+              fontSize: '0.9rem',
+              flexShrink: 0
             }}
           >
             <BookOpen size={16} />
           </div>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
+            <div className="navbar-brand-badges" style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
               <span style={{ fontWeight: 800, fontSize: '0.95rem', letterSpacing: '-0.02em' }}>EXAMER</span>
               <span className="badge badge-core" style={{ fontSize: '0.65rem' }}>SUPPLY SUITE</span>
               <span className="badge badge-optional mono" style={{ fontSize: '0.65rem' }}>
@@ -66,7 +68,7 @@ export default function Navbar({
         </div>
 
         {/* Global Controls & Status */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap' }}>
+        <div className="navbar-controls" style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap' }}>
           {/* Install Web App Button */}
           {canInstall && (
             <button
@@ -134,11 +136,13 @@ export default function Navbar({
                     color: 'var(--accent-red)',
                     padding: '0.3rem 0.65rem',
                     borderRadius: '5px',
-                    fontSize: '0.75rem',
-                    fontWeight: 600
+                    fontSize: '0.73rem',
+                    fontWeight: 600,
+                    maxWidth: '100%',
+                    textAlign: 'center'
                   }}
                 >
-                  <Flame size={13} />
+                  <Flame size={13} style={{ flexShrink: 0 }} />
                   <span>
                     Next: {nextExam.subject} • {countdown.formatted} ({nextExam.displayDate})
                   </span>

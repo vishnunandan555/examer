@@ -37,8 +37,8 @@ export default function VideoCardMobile({
               }}
             >
               {/* Card Header: Checkbox + Index + Badges */}
-              <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.5rem', marginBottom: '0.4rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.5rem', marginBottom: '0.4rem', minWidth: 0 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap', minWidth: 0, flex: '1 1 auto' }}>
                   <button
                     onClick={() => onToggleComplete(itemKey)}
                     style={{
@@ -48,7 +48,8 @@ export default function VideoCardMobile({
                       color: isCompleted ? 'var(--accent-green)' : 'var(--text-dim)',
                       padding: 0,
                       display: 'flex',
-                      alignItems: 'center'
+                      alignItems: 'center',
+                      flexShrink: 0
                     }}
                   >
                     {isCompleted ? <CheckCircle2 size={20} /> : <Circle size={20} />}
@@ -56,10 +57,10 @@ export default function VideoCardMobile({
                   <span className="mono" style={{ fontSize: '0.75rem', color: 'var(--text-dim)' }}>
                     #{item.Index}
                   </span>
-                  <span className="badge badge-module" style={{ fontSize: '0.65rem' }}>
+                  <span className="badge badge-module" style={{ fontSize: '0.62rem' }}>
                     {item.Module || 'General'}
                   </span>
-                  <span className={`badge badge-${item.Status.toLowerCase()}`} style={{ fontSize: '0.65rem' }}>
+                  <span className={`badge badge-${item.Status.toLowerCase()}`} style={{ fontSize: '0.62rem' }}>
                     {item.Status}
                   </span>
                 </div>

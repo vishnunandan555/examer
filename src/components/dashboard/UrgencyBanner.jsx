@@ -44,7 +44,7 @@ export default function UrgencyBanner({
 
   return (
     <div
-      className="card"
+      className="card mobile-center-col"
       style={{
         padding: '1.15rem 1.25rem',
         marginBottom: '1rem',
@@ -56,8 +56,8 @@ export default function UrgencyBanner({
         gap: '0.85rem'
       }}
     >
-      <div style={{ flex: '1 1 240px', minWidth: 0 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.2rem', flexWrap: 'wrap' }}>
+      <div style={{ flex: '1 1 240px', minWidth: 0, width: '100%' }}>
+        <div className="mobile-center-row" style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.25rem', flexWrap: 'wrap' }}>
           <span className="badge badge-critical">IMMEDIATE FOCUS</span>
           <h2 style={{ fontSize: '1.05rem', fontWeight: 700, margin: 0 }}>
             {nextExam.subject} ({nextExam.type}) • {nextExam.displayDate}
@@ -100,6 +100,7 @@ export default function UrgencyBanner({
 
       {nextExam.subjectId && (
         <button
+          className="mobile-full-btn"
           onClick={() => onNavigate(nextExam.subjectId)}
           style={{
             backgroundColor: 'var(--accent-red)',

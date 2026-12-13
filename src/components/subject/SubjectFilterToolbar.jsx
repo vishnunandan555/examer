@@ -26,8 +26,9 @@ export default function SubjectFilterToolbar({
       }}
     >
       {/* Left: Search & Module Filter */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap', flex: '1 1 auto' }}>
+      <div className="mobile-toolbar-inputs" style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap', flex: '1 1 auto', minWidth: 0 }}>
         <div
+          className="mobile-toolbar-search"
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -37,7 +38,8 @@ export default function SubjectFilterToolbar({
             borderRadius: '5px',
             border: '1px solid var(--border-default)',
             flexGrow: 1,
-            maxWidth: '280px'
+            maxWidth: '280px',
+            minWidth: 0
           }}
         >
           <Search size={13} color="var(--text-dim)" />
@@ -98,7 +100,7 @@ export default function SubjectFilterToolbar({
       </div>
 
       {/* Right: Batch Actions & Show Completed */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
+      <div className="mobile-toolbar-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
         <button
           onClick={() => onMarkBatch(displayedVideos, true)}
           title="Mark visible videos completed"

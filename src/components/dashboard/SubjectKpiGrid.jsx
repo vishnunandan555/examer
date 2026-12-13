@@ -323,6 +323,7 @@ export default function SubjectKpiGrid({
 
           <div style={{ marginTop: '0.65rem', textAlign: 'right' }}>
             <button
+              className="mobile-full-btn"
               onClick={() => onNavigate(card.id)}
               style={{
                 background: 'var(--bg-active)',
@@ -366,7 +367,7 @@ export default function SubjectKpiGrid({
 
       {/* Supply Exams (YT Playlist-Based) */}
       <div style={{ marginBottom: '1.35rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.65rem' }}>
+        <div className="mobile-center-row" style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.65rem', flexWrap: 'wrap' }}>
           <Sparkles size={15} color="var(--accent-peach)" />
           <h3 style={{ fontSize: '0.9rem', fontWeight: 800, margin: 0, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
             Supply Exams (DBMS • OS • COA)

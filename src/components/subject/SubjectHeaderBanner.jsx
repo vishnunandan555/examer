@@ -12,7 +12,7 @@ export default function SubjectHeaderBanner({
   return (
     <div className="card subject-header-banner">
       <div className="subject-header-left">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.25rem', flexWrap: 'wrap' }}>
+        <div className="subject-header-badges" style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.25rem', flexWrap: 'wrap' }}>
           <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0 }}>{subjectData.title}</h2>
           <span className="badge badge-module mono">{subjectData.code}</span>
           <span className="badge badge-theory mono">{countdown.formatted.toUpperCase()}</span>

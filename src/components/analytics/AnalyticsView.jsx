@@ -72,6 +72,7 @@ export default function AnalyticsView({
       {/* 1. Overall Analytics Header */}
       <div className="card" style={{ padding: '1.15rem' }}>
         <div
+          className="mobile-center-col"
           style={{
             display: 'flex',
             justifyContent: 'space-between',
@@ -82,7 +83,7 @@ export default function AnalyticsView({
           }}
         >
           <div>
-            <h2 style={{ fontSize: '1.08rem', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '0.45rem', margin: 0 }}>
+            <h2 className="mobile-center-row" style={{ fontSize: '1.08rem', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '0.45rem', margin: 0 }}>
               <BarChart3 size={18} color="var(--accent-blue)" /> Progress Analytics &amp; Completion Predictions
             </h2>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.76rem', margin: '0.2rem 0 0' }}>
@@ -169,6 +170,7 @@ export default function AnalyticsView({
       {/* 2. Daily Pace Simulator */}
       <div className="card" style={{ padding: '1.15rem' }}>
         <div
+          className="mobile-center-col"
           style={{
             display: 'flex',
             justifyContent: 'space-between',
@@ -179,7 +181,7 @@ export default function AnalyticsView({
           }}
         >
           <div>
-            <h3 style={{ fontSize: '0.96rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.4rem', margin: 0 }}>
+            <h3 className="mobile-center-row" style={{ fontSize: '0.96rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.4rem', margin: 0 }}>
               <Sliders size={15} color="var(--accent-purple)" /> Daily Pace Simulator
             </h3>
             <p style={{ color: 'var(--text-dim)', fontSize: '0.74rem', margin: '0.15rem 0 0' }}>
@@ -187,7 +189,7 @@ export default function AnalyticsView({
             </p>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
+          <div className="mobile-center-row" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
             {PACE_PRESETS.map((hrs) => {
               const active = simHoursPerDay === hrs;
               return (
@@ -301,6 +303,7 @@ export default function AnalyticsView({
                 style={{ padding: '1rem', borderTop: `3px solid ${sub.accentColor}` }}
               >
                 <div
+                  className="mobile-center-col"
                   style={{
                     display: 'flex',
                     justifyContent: 'space-between',
@@ -311,7 +314,7 @@ export default function AnalyticsView({
                   }}
                 >
                   <div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+                    <div className="mobile-center-row" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
                       <h4 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 800 }}>{sub.title}</h4>
                       <span className="badge badge-module mono" style={{ fontSize: '0.64rem' }}>{sub.code}</span>
                       {pred?.onTrack !== null && (
@@ -327,6 +330,7 @@ export default function AnalyticsView({
 
                   <button
                     type="button"
+                    className="mobile-full-btn"
                     onClick={() => onNavigate(sub.id)}
                     style={{
                       background: 'var(--bg-active)',

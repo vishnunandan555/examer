@@ -69,9 +69,9 @@ export default function OverallProgressSummary({
 
   return (
     <div className="card" style={{ padding: '1rem' }}>
-      <div style={{ marginBottom: '0.85rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
+      <div className="mobile-center-col" style={{ marginBottom: '0.85rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
         <div>
-          <h3 style={{ fontSize: '0.98rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.4rem', margin: 0 }}>
+          <h3 className="mobile-center-row" style={{ fontSize: '0.98rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.4rem', margin: 0 }}>
             <Target size={16} color="var(--accent-blue)" /> Supply Readiness &amp; Completion Prediction
           </h3>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.78rem', margin: '0.2rem 0 0' }}>
@@ -81,6 +81,7 @@ export default function OverallProgressSummary({
         {onNavigate && (
           <button
             type="button"
+            className="mobile-full-btn"
             onClick={() => onNavigate('analytics')}
             style={{
               background: 'var(--bg-active)',
