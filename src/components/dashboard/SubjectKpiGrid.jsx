@@ -40,11 +40,8 @@ export default function SubjectKpiGrid({
     .filter((c) => showCompletedExams || !c.isCompleted)
     .sort((a, b) => a.countdown.totalHours - b.countdown.totalHours);
 
-  // 2. January Playlist Cards (DBMS, OS, COA)
-  const janCards = playlistSubjects.filter((s) => s.group === 'jan');
-
-  // 3. GATE 2027 Playlist Cards (Feb 1)
-  const gateCards = playlistSubjects.filter((s) => s.group === 'gate');
+  // Supply Playlist Cards (COA, OS, DBMS)
+  const supplyCards = playlistSubjects.filter((s) => s.group === 'supply');
 
   const renderSyllabusCard = (card) => {
     const s = card.stats;
@@ -222,14 +219,14 @@ export default function SubjectKpiGrid({
             <div style={{ margin: '0.75rem 0' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', marginBottom: '0.25rem' }}>
                 <span style={{ color: 'var(--text-muted)' }}>
-                  Progress: {m.completedVids} / {m.totalVids} videos
+                  {m.completedHrs.toFixed(1)}h / {m.totalHrs.toFixed(1)}h ({m.completedVids}/{m.totalVids} vids)
                 </span>
                 <span className="mono" style={{ color: card.accentColor, fontWeight: 700 }}>
-                  {m.rate.toFixed(1)}%
+                  {m.hoursRate.toFixed(1)}%
                 </span>
               </div>
               <div style={{ height: '6px', background: 'var(--bg-active)', borderRadius: '3px', overflow: 'hidden' }}>
-                <div style={{ width: `${m.rate}%`, background: card.accentColor, height: '100%', transition: 'width 0.3s ease' }} />
+                <div style={{ width: `${m.hoursRate}%`, background: card.accentColor, height: '100%', transition: 'width 0.3s ease' }} />
               </div>
             </div>
           ) : (
@@ -255,30 +252,58 @@ export default function SubjectKpiGrid({
 
         <div>
           {hasVideos ? (
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                fontSize: '0.75rem',
-                color: 'var(--text-muted)',
-                paddingTop: '0.5rem',
-                borderTop: '1px solid var(--border-subtle)',
-                flexWrap: 'wrap',
-                gap: '0.35rem'
-              }}
-            >
-              <span>
-                Remaining: <strong style={{ color: 'var(--text-main)' }}>{formatTime(m.remainingHrs, timeUnitMode)}</strong>
-              </span>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-                <span style={{ fontSize: '0.68rem', color: 'var(--text-dim)' }}>Pace:</span>
-                <strong style={{ color: m.paceColor, display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }} className="mono">
-                  {m.hasWarning && <AlertTriangle size={12} color="#f87171" />}
-                  {m.pace.toFixed(1)} hrs/day
-                </strong>
+            <>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  fontSize: '0.75rem',
+                  color: 'var(--text-muted)',
+                  paddingTop: '0.5rem',
+                  borderTop: '1px solid var(--border-subtle)',
+                  flexWrap: 'wrap',
+                  gap: '0.35rem'
+                }}
+              >
+                <span>
+                  Remaining: <strong style={{ color: 'var(--text-main)' }}>{formatTime(m.remainingHrs, timeUnitMode)}</strong>
+                </span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+                  <span style={{ fontSize: '0.68rem', color: 'var(--text-dim)' }}>Need:</span>
+                  <strong style={{ color: m.paceColor, display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }} className="mono">
+                    {m.hasWarning && <AlertTriangle size={12} color="#f87171" />}
+                    {m.pace.toFixed(1)} hrs/day
+                  </strong>
+                </div>
               </div>
-            </div>
+              {card.prediction && (
+                <div
+                  style={{
+                    marginTop: '0.4rem',
+                    fontSize: '0.7rem',
+                    color: 'var(--text-dim)',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    flexWrap: 'wrap',
+                    gap: '0.25rem'
+                  }}
+                >
+                  <span>
+                    Today:{' '}
+                    <strong style={{ color: card.prediction.todayVids > 0 ? 'var(--accent-green)' : 'var(--text-muted)' }} className="mono">
+                      +{card.prediction.todayHrs.toFixed(1)}h
+                    </strong>
+                  </span>
+                  <span className="mono" style={{ color: card.prediction.onTrack === false ? 'var(--accent-peach)' : 'var(--text-muted)' }}>
+                    {card.prediction.etaDateLabel
+                      ? `ETA: ${card.prediction.etaDateLabel} (${card.prediction.predictedDays}d @ ${card.prediction.avgHrsPerDay.toFixed(1)}h/d)`
+                      : `3h/d: ${card.prediction.proj3hDays}d • 5h/d: ${card.prediction.proj5hDays}d`}
+                  </span>
+                </div>
+              )}
+            </>
           ) : (
             <div
               style={{
@@ -339,30 +364,17 @@ export default function SubjectKpiGrid({
         </div>
       )}
 
-      {/* 2. January Exams (Playlist-Based) */}
+      {/* Supply Exams (YT Playlist-Based) */}
       <div style={{ marginBottom: '1.35rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.65rem' }}>
           <Sparkles size={15} color="var(--accent-peach)" />
           <h3 style={{ fontSize: '0.9rem', fontWeight: 800, margin: 0, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-            January Exams (DBMS • OS • COA)
+            Supply Exams (COA • OS • DBMS)
           </h3>
-          <span className="badge badge-theory" style={{ fontSize: '0.6rem' }}>PLAYLIST BASED</span>
+          <span className="badge badge-theory" style={{ fontSize: '0.6rem' }}>YT PLAYLIST</span>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '0.85rem' }}>
-          {janCards.map(renderPlaylistCard)}
-        </div>
-      </div>
-
-      {/* 3. GATE 2027 (Feb 1 • Playlist-Based) */}
-      <div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.65rem' }}>
-          <Video size={15} color="var(--accent-green)" />
-          <h3 style={{ fontSize: '0.9rem', fontWeight: 800, margin: 0, textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--text-muted)' }}>
-            GATE 2027 (Feb 1 • Playlist Track)
-          </h3>
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '0.85rem' }}>
-          {gateCards.map(renderPlaylistCard)}
+          {supplyCards.map(renderPlaylistCard)}
         </div>
       </div>
     </div>

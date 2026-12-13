@@ -27,10 +27,10 @@ export default function UrgencyBanner({
           <CheckCircle2 size={24} color="var(--accent-green)" />
           <div>
             <h2 style={{ fontSize: '1.05rem', fontWeight: 700, margin: 0 }}>
-              All Scheduled Exams &amp; GATE Milestones Completed
+              All Scheduled Supply Exams Completed
             </h2>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', margin: '0.2rem 0 0' }}>
-              All December, January, and GATE milestones have concluded.
+              All COA, OS, and DBMS supply milestones have concluded.
             </p>
           </div>
         </div>

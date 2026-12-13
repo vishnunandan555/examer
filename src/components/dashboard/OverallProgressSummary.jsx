@@ -1,30 +1,60 @@
 import React from 'react';
-import { Target, CheckCircle2, Flame, Video } from 'lucide-react';
+import { Target, CheckCircle2, Flame, Video, TrendingUp } from 'lucide-react';
 
 export default function OverallProgressSummary({
-  totalTopics,
-  completedTopics,
   totalVideos,
   completedVideos,
-  nextExam
+  nextExam,
+  overallPrediction
 }) {
-  const topicRate = totalTopics > 0 ? (completedTopics / totalTopics) * 100 : 0;
   const videoRate = totalVideos > 0 ? (completedVideos / totalVideos) * 100 : 0;
+  const p = overallPrediction || {
+    totalHrs: 0,
+    completedHrs: 0,
+    hoursRate: 0,
+    remainingHrs: 0,
+    todayHrs: 0,
+    todayVids: 0,
+    avgHrsPerDay: 0,
+    avgVidsPerDay: 0,
+    predictedDays: null,
+    etaDateLabel: null,
+    hasLivePace: false,
+    proj3hDays: 0,
+    proj5hDays: 0
+  };
+
+  const etaValue = p.etaDateLabel
+    ? `${p.etaDateLabel} (${p.predictedDays}d)`
+    : p.remainingHrs > 0
+      ? `${p.proj5hDays}d – ${p.proj3hDays}d`
+      : 'Completed';
+
+  const etaSub = p.hasLivePace
+    ? `At ${p.avgHrsPerDay.toFixed(1)}h/day (${p.avgVidsPerDay.toFixed(1)} vids/day)`
+    : `At 5h/day (${p.proj5hDays}d) • 3h/day (${p.proj3hDays}d)`;
 
   const cards = [
     {
-      title: 'Dec Syllabus Mastery',
-      value: `${completedTopics} / ${totalTopics}`,
-      sub: `${topicRate.toFixed(1)}% completed (MC & DA)`,
+      title: 'Total Watch Progress',
+      value: `${p.completedHrs.toFixed(1)}h / ${p.totalHrs.toFixed(1)}h`,
+      sub: `${completedVideos} / ${totalVideos} videos (${p.hoursRate.toFixed(1)}% by duration • ${videoRate.toFixed(1)}% count)`,
+      color: 'var(--accent-blue)',
+      icon: <Video size={16} color="var(--accent-blue)" />
+    },
+    {
+      title: "Today's Progress",
+      value: `+${p.todayHrs.toFixed(1)}h`,
+      sub: p.todayVids > 0 ? `${p.todayVids} video${p.todayVids === 1 ? '' : 's'} completed today` : 'Tick a video to log today’s pace',
       color: 'var(--accent-green)',
       icon: <CheckCircle2 size={16} color="var(--accent-green)" />
     },
     {
-      title: 'Jan & GATE Playlists',
-      value: `${completedVideos} / ${totalVideos}`,
-      sub: totalVideos > 0 ? `${videoRate.toFixed(1)}% videos watched` : 'Curated playlists ready',
-      color: 'var(--accent-blue)',
-      icon: <Video size={16} color="var(--accent-blue)" />
+      title: 'Predicted Finish (All 3)',
+      value: etaValue,
+      sub: etaSub,
+      color: 'var(--accent-peach)',
+      icon: <TrendingUp size={16} color="var(--accent-peach)" />
     },
     {
       title: 'Immediate Target',
@@ -39,11 +69,27 @@ export default function OverallProgressSummary({
     <div className="card" style={{ padding: '1rem' }}>
       <div style={{ marginBottom: '0.85rem' }}>
         <h3 style={{ fontSize: '0.98rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.4rem', margin: 0 }}>
-          <Target size={16} color="var(--accent-blue)" /> Unified Exam &amp; GATE Readiness Summary
+          <Target size={16} color="var(--accent-blue)" /> Supply Readiness &amp; Completion Prediction
         </h3>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.78rem', margin: '0.2rem 0 0' }}>
-          Combined progress across December syllabus checklists and January / GATE playlists:
+          Live duration progress, daily watch pace, and estimated finish dates across COA, OS, and DBMS:
         </p>
+      </div>
+
+      {/* Combined Duration Progress Bar */}
+      <div style={{ marginBottom: '0.9rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.74rem', marginBottom: '0.3rem' }}>
+          <span style={{ color: 'var(--text-muted)' }}>
+            Combined Duration: <strong>{p.completedHrs.toFixed(1)}h</strong> watched •{' '}
+            <strong>{p.remainingHrs.toFixed(1)}h</strong> remaining
+          </span>
+          <span className="mono" style={{ color: 'var(--accent-blue)', fontWeight: 700 }}>
+            {p.hoursRate.toFixed(1)}%
+          </span>
+        </div>
+        <div style={{ height: '7px', background: 'var(--bg-active)', borderRadius: '4px', overflow: 'hidden' }}>
+          <div style={{ width: `${p.hoursRate}%`, background: 'var(--accent-blue)', height: '100%', transition: 'width 0.3s ease' }} />
+        </div>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.75rem' }}>
@@ -63,7 +109,7 @@ export default function OverallProgressSummary({
               <span style={{ fontSize: '0.72rem', color: 'var(--text-dim)' }}>{c.title}</span>
               {c.icon}
             </div>
-            <div style={{ fontSize: '1.25rem', fontWeight: 800, color: c.color }} className="mono">
+            <div style={{ fontSize: '1.18rem', fontWeight: 800, color: c.color }} className="mono">
               {c.value}
             </div>
             <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '0.15rem' }}>

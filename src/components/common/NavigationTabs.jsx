@@ -74,9 +74,9 @@ export default function NavigationTabs({
     ...visibleSubjectTabs,
     {
       id: 'references',
-      label: 'Syllabi',
+      label: 'About & Syllabi',
       icon: <FileText size={13} color="var(--accent-purple)" />,
-      fullTitle: 'Official Course Syllabi & References'
+      fullTitle: 'About, Possible Future Supplies & Course Syllabi'
     }
   ];
 

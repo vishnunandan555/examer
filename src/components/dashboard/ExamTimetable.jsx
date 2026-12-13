@@ -22,10 +22,10 @@ export default function ExamTimetable({
       >
         <div>
           <h3 style={{ fontSize: '1rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.4rem', margin: 0 }}>
-            <Calendar size={16} color="var(--accent-blue)" /> Examination &amp; GATE Schedule
+            <Calendar size={16} color="var(--accent-blue)" /> Supply Examination Schedule
           </h3>
           <p style={{ color: 'var(--text-dim)', fontSize: '0.75rem', margin: '0.2rem 0 0' }}>
-            Dec 2026 – Feb 2027 unified timeline • Dynamic live countdown
+            COA • OS • DBMS Supply timeline • Dynamic live countdown
           </p>
         </div>
         <span className="badge badge-optional mono">Updated: {lastUpdatedDisplay}</span>

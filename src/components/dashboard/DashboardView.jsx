@@ -12,6 +12,7 @@ export default function DashboardView({
   timetable,
   lastUpdatedDisplay,
   nextExam,
+  overallPrediction,
   showCompletedExams = false,
   onNavigate
 }) {
@@ -73,6 +74,7 @@ export default function DashboardView({
         totalVideos={totalVideos}
         completedVideos={completedVideos}
         nextExam={nextExam}
+        overallPrediction={overallPrediction}
       />
     </div>
   );

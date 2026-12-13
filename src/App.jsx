@@ -1,9 +1,16 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import syllabusData from './data/syllabus_data.json';
+import playlistData from './data/playlist_data.json';
 import { DECEMBER_SYLLABUS_IDS, PLAYLIST_SUBJECTS, UNIFIED_TIMETABLE } from './config/subjects';
 import { getDaysLeft, isExamCompleted, getNextUpcomingExam } from './utils/timeUtils';
 import { getSubjectSyllabusStats } from './utils/syllabusUtils';
-import { getItemKey, getSubjectStats, getTrackMetrics } from './utils/metricsUtils';
+import {
+  getItemKey,
+  getSubjectStats,
+  getTrackMetrics,
+  computePaceAndPrediction,
+  computeOverallPrediction
+} from './utils/metricsUtils';
 import { pullFromCloud, pushToCloud, getCloudConfig } from './services/cloudSync';
 
 // Common Components
@@ -46,6 +53,21 @@ export default function App() {
       return {};
     }
   });
+
+  // Per-video completion timestamps for daily pace & ETA prediction
+  const [completionLog, setCompletionLog] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('examer_completion_log_v1') || '{}');
+    } catch (e) {
+      return {};
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('examer_completion_log_v1', JSON.stringify(completionLog));
+    } catch (e) {}
+  }, [completionLog]);
 
   const [showCompleted, setShowCompleted] = useState(() => {
     try {
@@ -223,13 +245,12 @@ export default function App() {
     return map;
   }, [completedMap, liveTick]);
 
-  // 2. January & GATE Playlist Subjects
+  // Supply Playlist Subjects (COA, OS, DBMS)
   const playlists = useMemo(() => {
     return {
-      dbms: [],
-      os: [],
-      coa: [],
-      gate: []
+      coa: playlistData.coa || [],
+      os: playlistData.os || [],
+      dbms: playlistData.dbms || []
     };
   }, []);
 
@@ -239,6 +260,7 @@ export default function App() {
       const stats = getSubjectStats(list, completedMap, 1.0);
       const days = getDaysLeft(sub.examDate);
       const metrics = getTrackMetrics(stats, days, 'original', 1.0);
+      const prediction = computePaceAndPrediction(list, completedMap, completionLog, days);
 
       return {
         ...sub,
@@ -247,10 +269,15 @@ export default function App() {
         days,
         daysLeft: days,
         metrics,
+        prediction,
         syllabusNote: sub.sourceNote
       };
     });
-  }, [playlists, completedMap, liveTick]);
+  }, [playlists, completedMap, completionLog, liveTick]);
+
+  const overallPrediction = useMemo(() => {
+    return computeOverallPrediction(playlistSubjects, completedMap, completionLog);
+  }, [playlistSubjects, completedMap, completionLog]);
 
   // Next Upcoming Actionable Exam
   const nextExam = useMemo(() => {
@@ -305,9 +332,9 @@ export default function App() {
       const q = searchQuery.toLowerCase();
       items = items.filter(
         (v) =>
-          v.Title.toLowerCase().includes(q) ||
-          v.Topic.toLowerCase().includes(q) ||
-          v.Reason.toLowerCase().includes(q) ||
+          (v.Title || '').toLowerCase().includes(q) ||
+          (v.Topic || '').toLowerCase().includes(q) ||
+          (v.Reason || '').toLowerCase().includes(q) ||
           String(v.Index).includes(q)
       );
     }
@@ -400,6 +427,13 @@ export default function App() {
   const toggleVideoComplete = (itemKey) => {
     const willBeCompleted = !completedMap[itemKey];
 
+    setCompletionLog((prev) => {
+      const next = { ...prev };
+      if (willBeCompleted) next[itemKey] = Date.now();
+      else delete next[itemKey];
+      return next;
+    });
+
     if (willBeCompleted && !showCompleted) {
       setAnimatingOutKeys((prev) => ({ ...prev, [itemKey]: true }));
       setCompletedMap((prev) => ({
@@ -441,11 +475,21 @@ export default function App() {
   };
 
   const markPlaylistBatch = (items, done) => {
+    const now = Date.now();
     setCompletedMap((prev) => {
       const next = { ...prev };
       items.forEach((item) => {
         const key = getItemKey(item);
         if (done) next[key] = true;
+        else delete next[key];
+      });
+      return next;
+    });
+    setCompletionLog((prev) => {
+      const next = { ...prev };
+      items.forEach((item) => {
+        const key = getItemKey(item);
+        if (done) next[key] = next[key] || now;
         else delete next[key];
       });
       return next;
@@ -507,7 +551,7 @@ export default function App() {
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       {/* 1. Global Navigation Bar */}
       <Navbar
-        lastUpdatedDisplay={syllabusData.lastUpdatedDisplay}
+        lastUpdatedDisplay={playlistData.lastUpdatedDisplay}
         cloudSyncState={cloudSyncState}
         cloudConfig={cloudConfig}
         nextExam={nextExam}
@@ -536,8 +580,9 @@ export default function App() {
             timeUnitMode={timeUnitMode}
             toggleTimeUnit={toggleTimeUnit}
             timetable={UNIFIED_TIMETABLE}
-            lastUpdatedDisplay={syllabusData.lastUpdatedDisplay}
+            lastUpdatedDisplay={playlistData.lastUpdatedDisplay}
             nextExam={nextExam}
+            overallPrediction={overallPrediction}
             showCompletedExams={showCompletedExams}
             onNavigate={(tabId) => {
               setActiveTab(tabId);
@@ -577,13 +622,13 @@ export default function App() {
             onMarkBatch={markPlaylistBatch}
             showCompleted={showCompleted}
             setShowCompleted={setShowCompleted}
-            lastUpdatedDisplay={syllabusData.lastUpdatedDisplay}
+            lastUpdatedDisplay={playlistData.lastUpdatedDisplay}
             onOpenSyllabusModal={() => setExpandedSyllabus(true)}
           />
         )}
 
         {activeTab === 'references' && (
-          <ReferencesView lastUpdatedDisplay={syllabusData.lastUpdatedDisplay} />
+          <ReferencesView lastUpdatedDisplay={playlistData.lastUpdatedDisplay} />
         )}
       </main>
 

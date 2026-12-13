@@ -33,17 +33,26 @@ export default function SubjectHeaderBanner({
         </div>
         {hasVideos ? (
           <>
-            <div style={{ fontSize: '1.35rem', fontWeight: 800, margin: '0.1rem 0' }} className="mono">
-              {subjectData.stats.completedSelectedVideos || subjectData.stats.completedVideos || 0}{' '}
+            <div style={{ fontSize: '1.25rem', fontWeight: 800, margin: '0.1rem 0' }} className="mono">
+              {subjectData.metrics?.completedHrs?.toFixed(1) || '0.0'}h{' '}
               <span style={{ color: 'var(--text-dim)', fontWeight: 400 }}>/</span>{' '}
-              {subjectData.stats.totalVideos}{' '}
+              {subjectData.metrics?.totalHrs?.toFixed(1) || '0.0'}h{' '}
               <span style={{ fontSize: '0.85rem', color: 'var(--accent-green)', fontWeight: 600 }}>
-                ({subjectData.stats.completionRate.toFixed(1)}%)
+                ({(subjectData.metrics?.hoursRate || 0).toFixed(1)}%)
               </span>
             </div>
             <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
-              Remaining: <strong style={{ color: 'var(--text-main)' }}>{formatTime(subjectData.stats.remainingTotalHours)}</strong>
+              {subjectData.stats.completedSelectedVideos || 0}/{subjectData.stats.totalVideos} vids • Remaining:{' '}
+              <strong style={{ color: 'var(--text-main)' }}>{formatTime(subjectData.stats.remainingTotalHours)}</strong>
             </div>
+            {subjectData.prediction && (
+              <div style={{ fontSize: '0.7rem', color: 'var(--text-dim)', marginTop: '0.15rem', whiteSpace: 'nowrap' }} className="mono">
+                Today: +{subjectData.prediction.todayHrs.toFixed(1)}h ({subjectData.prediction.todayVids}v) •{' '}
+                {subjectData.prediction.etaDateLabel
+                  ? `ETA: ${subjectData.prediction.etaDateLabel} (${subjectData.prediction.predictedDays}d)`
+                  : `Need: ${subjectData.metrics?.pace?.toFixed(1) || '0.0'}h/d`}
+              </div>
+            )}
           </>
         ) : (
           <>

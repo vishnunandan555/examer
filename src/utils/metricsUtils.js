@@ -137,6 +137,8 @@ export function getTrackMetrics(stats, daysLeft, mode = 'study', playbackSpeed =
   }
 
   const rate = totalVids > 0 ? (completedVids / totalVids) * 100 : 0;
+  const completedHrs = Math.max(0, totalHrs - remainingHrs);
+  const hoursRate = totalHrs > 0 ? (completedHrs / totalHrs) * 100 : 0;
   const safeDays = daysLeft > 0 ? daysLeft : 1;
   const pace = remainingHrs / safeDays;
 
@@ -161,14 +163,135 @@ export function getTrackMetrics(stats, daysLeft, mode = 'study', playbackSpeed =
   return {
     totalVids,
     completedVids,
+    completedHrs,
     remainingHrs,
     totalHrs,
     trackName,
     trackBadge,
     rate,
+    hoursRate,
     pace,
     paceColor,
     stress,
     hasWarning
+  };
+}
+
+/**
+ * Formats a Date into IST YYYY-MM-DD key.
+ */
+export function getISTDateKey(ts = Date.now()) {
+  const d = new Date(ts);
+  const ist = new Date(d.getTime() + 5.5 * 60 * 60 * 1000);
+  return ist.toISOString().slice(0, 10);
+}
+
+/**
+ * Formats a future date N days from today as "Dec 28" or "Jan 5".
+ */
+function formatEtaDate(daysFromNow) {
+  const target = new Date(Date.now() + daysFromNow * 86400000);
+  return target.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+
+/**
+ * Computes today's progress, observed daily pace (hrs/day & vids/day),
+ * and predicted completion date for a list of videos.
+ */
+export function computePaceAndPrediction(list = [], completedMap = {}, completionLog = {}, daysLeft = 1) {
+  const totalMins = list.reduce((acc, v) => acc + (v.Duration || 0), 0);
+  const completedList = list.filter((v) => !!completedMap[getItemKey(v)]);
+  const completedMins = completedList.reduce((acc, v) => acc + (v.Duration || 0), 0);
+  const remainingHrs = Math.max(0, (totalMins - completedMins) / 60);
+
+  const todayKey = getISTDateKey();
+  let todayMins = 0;
+  let todayVids = 0;
+  let loggedMins = 0;
+  let loggedVids = 0;
+  const activeDaySet = new Set();
+
+  completedList.forEach((v) => {
+    const key = getItemKey(v);
+    const ts = completionLog[key];
+    if (ts) {
+      const dayKey = getISTDateKey(ts);
+      activeDaySet.add(dayKey);
+      loggedMins += v.Duration || 0;
+      loggedVids += 1;
+      if (dayKey === todayKey) {
+        todayMins += v.Duration || 0;
+        todayVids += 1;
+      }
+    }
+  });
+
+  const activeDays = activeDaySet.size;
+  const avgHrsPerDay = activeDays > 0 ? loggedMins / 60 / activeDays : 0;
+  const avgVidsPerDay = activeDays > 0 ? loggedVids / activeDays : 0;
+
+  if (list.length > 0 && remainingHrs <= 0.01) {
+    return {
+      todayHrs: todayMins / 60,
+      todayVids,
+      activeDays,
+      avgHrsPerDay,
+      avgVidsPerDay,
+      remainingHrs: 0,
+      predictedDays: 0,
+      etaDateLabel: 'Completed',
+      onTrack: true,
+      hasLivePace: activeDays > 0
+    };
+  }
+
+  let predictedDays = null;
+  let etaDateLabel = null;
+  let onTrack = null;
+
+  if (avgHrsPerDay > 0) {
+    predictedDays = Math.max(1, Math.ceil(remainingHrs / avgHrsPerDay));
+    etaDateLabel = formatEtaDate(predictedDays);
+    onTrack = predictedDays <= Math.max(1, daysLeft);
+  }
+
+  return {
+    todayHrs: todayMins / 60,
+    todayVids,
+    activeDays,
+    avgHrsPerDay,
+    avgVidsPerDay,
+    remainingHrs,
+    predictedDays,
+    etaDateLabel,
+    onTrack,
+    hasLivePace: activeDays > 0,
+    proj3hDays: Math.ceil(remainingHrs / 3),
+    proj5hDays: Math.ceil(remainingHrs / 5)
+  };
+}
+
+/**
+ * Computes combined duration, watched hours, today's output, and overall ETA
+ * across all active playlist subjects.
+ */
+export function computeOverallPrediction(playlistSubjects = [], completedMap = {}, completionLog = {}) {
+  const allVideos = playlistSubjects.flatMap((s) => s.list || []);
+  const maxDaysLeft = playlistSubjects.reduce((max, s) => Math.max(max, s.daysLeft || 0), 1);
+
+  const totalHrs = allVideos.reduce((acc, v) => acc + (v.Duration || 0), 0) / 60;
+  const completedHrs =
+    allVideos
+      .filter((v) => !!completedMap[getItemKey(v)])
+      .reduce((acc, v) => acc + (v.Duration || 0), 0) / 60;
+  const hoursRate = totalHrs > 0 ? (completedHrs / totalHrs) * 100 : 0;
+
+  const pace = computePaceAndPrediction(allVideos, completedMap, completionLog, maxDaysLeft);
+
+  return {
+    totalHrs,
+    completedHrs,
+    hoursRate,
+    ...pace
   };
 }

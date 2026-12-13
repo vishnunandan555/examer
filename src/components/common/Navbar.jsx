@@ -54,13 +54,13 @@ export default function Navbar({
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
               <span style={{ fontWeight: 800, fontSize: '0.95rem', letterSpacing: '-0.02em' }}>EXAMER</span>
-              <span className="badge badge-core" style={{ fontSize: '0.65rem' }}>DEC • JAN • GATE SUITE</span>
+              <span className="badge badge-core" style={{ fontSize: '0.65rem' }}>SUPPLY SUITE</span>
               <span className="badge badge-optional mono" style={{ fontSize: '0.65rem' }}>
                 UPDATED: {lastUpdatedDisplay}
               </span>
             </div>
             <p style={{ margin: 0, fontSize: '0.7rem', color: 'var(--text-dim)' }}>
-              Dec Syllabus Checklists (MC, DA) • Jan &amp; GATE Playlist Tracker
+              COA • OS • DBMS Supplies (YT Playlist Tracker)
             </p>
           </div>
         </div>
